@@ -1,23 +1,23 @@
 package ReseauElectrique;
-
+import java.util.ArrayList;
 public class Maison {
 
     private String nom;
     private TypeConsommation consommation;
-    private Connexion connexion;
+    private ArrayList <Connexion> connexions;
 
     public Maison(String nom, TypeConsommation consommation) {
         this.nom = nom;
         this.consommation = consommation;
-        this.connexion = null;
+        this.connexions = new ArrayList <>();
     }
 
-    public Connexion getConnexion() {
-        return connexion;
+    public ArrayList <Connexion> getConnexions() {
+        return connexions;
     }
 
-    public void setConnexion(Connexion connexion) {
-        this.connexion = connexion;
+    public void addConnexion(Connexion connexion) {
+        connexions.add(connexion);
     }
 
     public String getNom() {

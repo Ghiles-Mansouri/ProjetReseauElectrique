@@ -13,7 +13,8 @@ public class Main {
             System.out.println("1) Ajouter un générateur");
             System.out.println("2) Ajouter une maison");
             System.out.println("3) Ajouter une connexion");
-            System.out.println("4) Fin");
+            System.out.println("4) Supprimer une connexion");
+            System.out.println("5) Fin");
             choix = sc.nextInt();
             sc.nextLine();
 
@@ -110,45 +111,115 @@ public class Main {
                     }
 
                     if (Gtrouver == null) {
-                        System.out.println("Erreur : le générateur " + g1 + " n'existe pas !");
+                        System.err.println("Erreur : le générateur " + g1 + " n'existe pas !");
                         break;
                     }
                     if (Mtrouver == null) {
-                        System.out.println("Erreur : la maison " + m1 + " n'existe pas !");
+                        System.err.println("Erreur : la maison " + m1 + " n'existe pas !");
                         break;
                     }
 
-                    if (Mtrouver.getConnexion() != null) {
-                        System.out.println("La maison ne peut avoir qu’une seule connexion !");
-                        break;
-                    }
+               
                     
                     Connexion C = new Connexion(Mtrouver, Gtrouver);
                     Gtrouver.ajouterConnexion(C);
                     t.ajouterConnexion(C);
-                    Mtrouver.setConnexion(C);
+                    Mtrouver.addConnexion(C);
 
                     System.out.println("Connexion créée avec succès !");
                     break;
-
+                    
+                    
                 case 4:
-                	 if (t.getMaisons() != null) {
+                	System.out.println("Entrer le nom du générateur et de la maison (ordre libre) : ");
+                    String infoConnexion = sc.nextLine();
+
+                    String[] partiesConnexion = infoConnexion.split(" ");
+                    String g2, m2;
+
+                    if (partiesConnexion[0].toUpperCase().startsWith("M")) {
+                        g2 = partiesConnexion[1];
+                        m2 = partiesConnexion[0];
+                    } else {
+                        g2 = partiesConnexion[0];
+                        m2 = partiesConnexion[1];
+                    }
+
+                    Generateur generateurTrouver = null;
+                    Maison maisonTrouver = null;
+
+                    for (Generateur G : t.getGenerateurs()) {
+                        if (G.getNom().equalsIgnoreCase(g2)) {
+                            generateurTrouver = G;
+                            break;
+                        }
+                    }
+
+                    for (Maison M : t.getMaisons()) {
+                        if (M.getNom().equalsIgnoreCase(m2)) {
+                            maisonTrouver = M;
+                            break;
+                        }
+                    }
+
+                    if (generateurTrouver == null) {
+                        System.err.println("Erreur : le générateur " + g2 + " n'existe pas !");
+                        break;
+                    }
+                    if (maisonTrouver == null) {
+                        System.err.println("Erreur : la maison " + m2 + " n'existe pas !");
+                        break;
+                    }
+                    Connexion aSupprimer = null;
+                    for (Connexion c : t.getConnexions()) {
+                        if (c.getMaison().equals(maisonTrouver) && c.getGenerateur().equals(generateurTrouver)) {
+                            aSupprimer = c;
+                            break;
+                        }
+                    }
+
+                    if (aSupprimer != null) {
+                        t.getConnexions().remove(aSupprimer);      
+                        generateurTrouver.getConnexions().remove(aSupprimer); 
+                        maisonTrouver.getConnexions().remove(aSupprimer);
+                        System.out.println("Connexion supprimée avec succès !");
+                    } else {
+                        System.err.println("Connexion introuvable !");
+                    }
+                    break;
+                	 
+
+                case 5:
+                	
+                	boolean erreur = false;
+                	
                      	for (Maison m : t.getMaisons()) {
-                     		if (m.getConnexion() == null) {
+                     		if (m.getConnexions().isEmpty()) {
                      			System.err.println("Attention ! ");
                      			System.out.println("La maison "+m.getNom()+" ne contient aucune connexion \n");
+                     			erreur = true;
                      		}
+                     		
+                     		if(m.getConnexions().size() > 1) {
+                   			 System.out.println("La maison "+m.getNom()+" contient plus d'une connexion");
+                   			 erreur = true;
                      	}
                      }
-          
-                    menu2(sc,t);
+                     	
+                    	if (erreur) {
+                    		System.err.println("Veuillez corriger les erreurs");
+                    		choix =1;
+                    	}else {
+                            menu2(sc,t);
+                            choix = 5;
+                     }
                     break;
 
                 default:
                     System.out.println("Choix invalide.");
             }
 
-        } while (choix != 4);
+        } while (choix != 5);
        
         
         }

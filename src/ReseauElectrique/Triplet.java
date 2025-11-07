@@ -71,6 +71,7 @@ public class Triplet {
     public ArrayList<Connexion> getConnexions() {
         return connexions;
     }
+  
 
     @Override
     public String toString() {
@@ -105,11 +106,11 @@ public class Triplet {
             for (Maison m : maisons) {
                 sb.append(" - ").append(m.getNom())
                   .append(" : ");
-                if (m.getConnexion() == null) {
+                if (m.getConnexions().isEmpty()) {
                     sb.append("Non connectée");
                 } else {
                     sb.append("connectée à ")
-                      .append(m.getConnexion().getGenerateur().getNom());
+                      .append(m.getConnexions().get(0).getGenerateur().getNom());
                 }
                 sb.append("\n");
             }

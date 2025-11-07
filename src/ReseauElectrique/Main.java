@@ -196,12 +196,12 @@ public class Main {
                      	for (Maison m : t.getMaisons()) {
                      		if (m.getConnexions().isEmpty()) {
                      			System.err.println("Attention ! ");
-                     			System.out.println("La maison "+m.getNom()+" ne contient aucune connexion \n");
+                     			System.err.println("La maison "+m.getNom()+" ne contient aucune connexion \n");
                      			erreur = true;
                      		}
                      		
                      		if(m.getConnexions().size() > 1) {
-                   			 System.out.println("La maison "+m.getNom()+" contient plus d'une connexion");
+                   			 System.err.println("La maison "+m.getNom()+" contient plus d'une connexion");
                    			 erreur = true;
                      	}
                      }
@@ -237,11 +237,115 @@ public class Main {
         
         switch (choix) {
         case 1 : 
-        System.out.println("Le cout du réseau est : "+t.cout());
-        System.out.println("La somme des écarts de chaque générateur est : "+t.dispersion());
-        System.out.println("La pénalisation des surchages "+t.surcharge()+"\n");
+        System.out.println("Le cout du réseau est : "+String.format("%.2f", t.cout()));
+        System.out.println("La somme des écarts de chaque générateur est : "+String.format("%.2f", t.dispersion()));
+        System.out.println("La pénalisation des surchages "+String.format("%.2f", t.surcharge())+"\n");
         break;
         
+        case 2 : 
+        	
+        	sc.nextLine();
+        	
+        	System.out.println("Veuillez saisir la connexion que vous souhaitez modifier : ");
+        	String lesInfoDeConnexion = sc.nextLine();
+        	System.out.println("Veuillez saisir la nouvelle connexion : ");
+        	String lesNvllInfo = sc.nextLine();
+        	String [] partiesInfo = lesInfoDeConnexion.split(" ");
+        	String [] partiesNvllInfo = lesNvllInfo.split(" ");
+        	
+        	String g, m;
+
+            if (partiesInfo[0].toUpperCase().startsWith("M")) {
+                g = partiesInfo[1];
+                m = partiesInfo[0];
+            } else {
+                g = partiesInfo[0];
+                m = partiesInfo[1];
+            }
+            
+            Generateur generateurTrouver = null;
+            Maison maisonTrouver = null;
+            
+            for (Generateur G : t.getGenerateurs()) {
+                if (G.getNom().equalsIgnoreCase(g)) {
+                    generateurTrouver = G;
+                    break;
+                }
+            }
+
+            for (Maison M : t.getMaisons()) {
+                if (M.getNom().equalsIgnoreCase(m)) {
+                    maisonTrouver = M;
+                    break;
+                }
+            }
+            if (generateurTrouver == null) {
+                System.err.println("Erreur : le générateur " + g + " n'existe pas !");
+                break;
+            }
+            if (maisonTrouver == null) {
+                System.err.println("Erreur : la maison " + m + " n'existe pas !");
+                break;
+            }
+            
+
+            if (partiesNvllInfo[0].toUpperCase().startsWith("M")) {
+                g = partiesNvllInfo[1];
+                m = partiesNvllInfo[0];
+            } else {
+                g = partiesNvllInfo[0];
+                m = partiesNvllInfo[1];
+            }
+            
+            Generateur nvGene = null;
+            Maison nvMais = null;
+            
+            for (Generateur G : t.getGenerateurs()) {
+                if (G.getNom().equalsIgnoreCase(g)) {
+                    nvGene = G;
+                    break;
+                }
+            }
+
+            for (Maison M : t.getMaisons()) {
+                if (M.getNom().equalsIgnoreCase(m)) {
+                    nvMais = M;
+                    break;
+                }
+            }
+            
+            boolean existe = false;
+            Connexion aModifier = null;
+
+            for (Connexion c : t.getConnexions()) {
+                if (c.getMaison().equals(maisonTrouver) &&
+                    c.getGenerateur().equals(generateurTrouver)) {
+                    aModifier = c;
+                    existe = true;
+                    break;
+                }
+            }
+
+            if (existe) {
+               
+                t.getConnexions().remove(aModifier);
+                generateurTrouver.getConnexions().remove(aModifier);
+                maisonTrouver.getConnexions().remove(aModifier);
+
+                
+                Connexion nouvelle = new Connexion(maisonTrouver, nvGene);
+                t.ajouterConnexion(nouvelle);
+                nvGene.ajouterConnexion(nouvelle);
+                maisonTrouver.addConnexion(nouvelle);
+
+                System.out.println("Connexion modifiée avec succès !");
+            } else {
+                System.err.println("La connexion entrée n'existe pas !");
+            }
+	
+	        	
+	            break;
+            
         case 3 : 
         System.out.println(t);
         break;

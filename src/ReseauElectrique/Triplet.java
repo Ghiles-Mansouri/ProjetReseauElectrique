@@ -77,25 +77,18 @@ public class Triplet {
     public String toString() {
         StringBuilder sb = new StringBuilder();
 
-        sb.append("\nÉtat du Réseau Électrique \n\n");
+        sb.append("\nÉtat du Réseau Électrique\n\n");
 
         sb.append("Générateurs :\n");
         if (generateurs.isEmpty()) {
             sb.append("  Aucun générateur ajouté.\n");
         } else {
             for (Generateur g : generateurs) {
-                sb.append(" - ").append(g.getNom())
-                  .append(" (").append(g.getCapaciteMax()).append(" kW)")
-                  .append(" : - Maisons : ");
-
-                if (g.getConnexions().isEmpty()) {
-                    sb.append("Aucune");
-                } else {
-                    for (Connexion c : g.getConnexions()) {
-                        sb.append(c.getMaison().getNom()).append(" ");
-                    }
-                }
-                sb.append("\n");
+                sb.append(" - ")
+                  .append(g.getNom())
+                  .append(" (")
+                  .append(g.getCapaciteMax())
+                  .append(" kW)\n");
             }
         }
 
@@ -104,8 +97,7 @@ public class Triplet {
             sb.append("  Aucune maison ajoutée.\n");
         } else {
             for (Maison m : maisons) {
-                sb.append(" - ").append(m.getNom())
-                  .append(" : ");
+                sb.append(" - ").append(m.getNom()).append(" : ");
                 if (m.getConnexions().isEmpty()) {
                     sb.append("Non connectée");
                 } else {
@@ -117,8 +109,8 @@ public class Triplet {
         }
 
         sb.append("\n");
-
         return sb.toString();
     }
+
 
 }

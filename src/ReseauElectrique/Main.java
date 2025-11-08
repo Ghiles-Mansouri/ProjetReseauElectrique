@@ -333,10 +333,10 @@ public class Main {
                 maisonTrouver.getConnexions().remove(aModifier);
 
                 
-                Connexion nouvelle = new Connexion(maisonTrouver, nvGene);
+                Connexion nouvelle = new Connexion(nvMais, nvGene);
                 t.ajouterConnexion(nouvelle);
                 nvGene.ajouterConnexion(nouvelle);
-                maisonTrouver.addConnexion(nouvelle);
+                nvMais.addConnexion(nouvelle);
 
                 System.out.println("Connexion modifiée avec succès !");
             } else {

@@ -1,21 +1,22 @@
 package ReseauElectrique;
 import java.util.ArrayList;
 
+//Class représentant un générateur
 public class Generateur {
 
     private String nom;
     private int capaciteMax;
-    private ArrayList<Connexion> connexions;
+    private ArrayList<Connexion> connexions;// Liste des connexions vers les maisons
 
-    public Generateur(String nom, int capaciteMax) {
+    public Generateur(String nom, int capaciteMax) { // Constructeur
         this.nom = nom;
         this.capaciteMax = capaciteMax;
         this.connexions = new ArrayList<>();
     }
 
-    public double tauxUtilisation() {
+    public double tauxUtilisation() {// Calcule le taux d'utilisation du générateur : somme consommation / capacité max
         double somme = 0;
-        if (connexions.isEmpty()) return 0;
+        if (connexions.isEmpty()) return 0;// Pas de maisons connectées
 
         for (Connexion c : connexions) {
             somme += c.getMaison().getConsommation().getConsommation();
@@ -23,7 +24,7 @@ public class Generateur {
         return somme / capaciteMax;
     }
 
-    public double surcharge() {
+    public double surcharge() { // Calcule la surcharge éventuelle du générateur (0 si pas surchargé)
         double somme = 0;
         if (connexions.isEmpty()) return 0;
 
@@ -34,6 +35,12 @@ public class Generateur {
         return Math.max(0, (somme - capaciteMax) / capaciteMax);
     }
 
+    public void ajouterConnexion(Connexion connexion) { // Ajoute une nouvelle connexion à ce générateur
+        connexions.add(connexion);
+    }
+   
+    // Getters et setters
+    
     public String getNom() {
         return nom;
     }
@@ -54,10 +61,8 @@ public class Generateur {
         return connexions;
     }
 
-    public void ajouterConnexion(Connexion connexion) {
-        connexions.add(connexion);
-    }
-
+   
+//Redéfinition de la méthode toString
     @Override
     public String toString() {
         return "Generateur [nom=" + nom + ", capaciteMax=" + capaciteMax +

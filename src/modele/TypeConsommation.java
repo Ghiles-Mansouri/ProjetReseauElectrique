@@ -1,4 +1,4 @@
-package ReseauElectrique;
+package modele;
 
 //Enum représentant les trois niveaux possibles de consommation d'une maison
 public enum TypeConsommation {

@@ -1,29 +1,18 @@
-package ReseauElectrique;
-import java.util.ArrayList;
+package modele;
+import java.util.Objects;
 
 //Class représentant une maison
 public class Maison {
 
     private String nom;
     private TypeConsommation consommation;
-    private ArrayList <Connexion> connexions;// Connexions vers les générateurs
 
     public Maison(String nom, TypeConsommation consommation) { // Constructeur 
         this.nom = nom;
         this.consommation = consommation;
-        this.connexions = new ArrayList <>();
     }
 
-   
-    public void addConnexion(Connexion connexion) { // Ajoute une connexion à la maison
-        connexions.add(connexion);
-    }
-    
   //Getters & setters
-    public ArrayList <Connexion> getConnexions() {
-        return connexions;
-    }
-
     public String getNom() {
         return nom;
     }
@@ -40,9 +29,21 @@ public class Maison {
         this.consommation = consommation;
     }
 
-  //Redéfinition de la méthode toString
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Maison maison = (Maison) obj;
+        return nom.equalsIgnoreCase(maison.nom);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nom.toLowerCase());
+    }
+
     @Override
     public String toString() {
-        return "Maison [nom=" + nom + ", consommation=" + consommation + "]";
+        return nom + " (" + consommation + " - " + consommation.getConsommation() + " kW)";
     }
 }

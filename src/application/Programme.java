@@ -1,11 +1,13 @@
 package application;
 
+import java.io.IOException;
 import java.util.Scanner;
 import modele.Triplet;
 import modele.Generateur;
 import modele.Maison;
 import modele.TypeConsommation;
 import io.Serialization;
+import io.Sauvegarder;
 
 public class Programme {
 
@@ -63,7 +65,7 @@ public class Programme {
                 case 5: System.out.println(t); break;
                 case 6:
                     if(verifierReseauComplet(t)) menuPartie2(sc,t);
-                    else System.err.println("Toutes les maisons ne sont pas connectees.");
+                    else choix = 1;
                     break;
                 default: System.err.println("Choix invalide.");
             }
@@ -94,11 +96,20 @@ public class Programme {
                     System.out.println("Cout actuel : "+t.cout());
                     break;
                 case 2:
-                    System.out.println("Sauvegarde a implementer.");
+                    System.out.print("Nom du fichier de sauvegarde : ");
+                    String fichier = sc.nextLine();
+
+                    try {
+                        Sauvegarder.verifierNom(fichier, t);
+                    } catch(IllegalArgumentException e){
+                        System.err.println("Erreur : " + e.getMessage());
+                    }catch (IOException e) {
+                    	System.out.print("Erreur : "+ e.getMessage() );
+                    }
                     break;
                 case 3:
                     System.out.println("Fin du programme.");
-                    return; // on sort -> Scanner ferme dans start()
+                    return; // on sort : Scanner ferme dans start()
                 default:
                     System.err.println("Choix incorrect.");
             }
@@ -138,7 +149,10 @@ public class Programme {
             TypeConsommation c = TypeConsommation.valueOf(S[1].toUpperCase());
             Maison m = t.getMaisonParNom(S[0]);
             if(m==null) t.ajouterMaison(new Maison(S[0],c));
-            else m.setConsommation(c);
+            else {
+            	m.setConsommation(c);
+            	System.out.println("La maison existe déjà, et sa consommation est mit à jour à "+ c);
+            }
         }catch(Exception e){ System.err.println("Consommation invalide"); }
     }
 
@@ -152,8 +166,8 @@ public class Programme {
         }
 
         // On identifie automatiquement qui est le générateur et qui est la maison
-        String gen = S[0].toLowerCase().contains("gen")    ? S[0] : S[1];
-        String mai = S[0].toLowerCase().contains("maison") ? S[0] : S[1];
+        String gen = S[0].toLowerCase().contains("g")    ? S[0] : S[1];
+        String mai = S[0].toLowerCase().contains("m") ? S[0] : S[1];
 
         Generateur g = t.getGenerateurParNom(gen);
         Maison m = t.getMaisonParNom(mai);

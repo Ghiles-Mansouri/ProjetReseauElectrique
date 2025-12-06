@@ -8,13 +8,14 @@ import java.util.Map;
  * Gère les maisons, les générateurs ainsi que leurs connexions.
  * Remplace l'ancienne classe Connexion par une HashMap.
  */
-public class Triplet {
+public class Reseau {
 
     private ArrayList<Maison> maisons;           // Liste des maisons
     private ArrayList<Generateur> generateurs;   // Liste des générateurs
     private HashMap<Maison, Generateur> connexions; // Relation Maison -> Generateur
+    private double severitePenalisation = 10.0;
 
-    public Triplet() {
+    public Reseau() {
         this.maisons = new ArrayList<>();
         this.generateurs = new ArrayList<>();
         this.connexions = new HashMap<>();
@@ -75,6 +76,13 @@ public class Triplet {
         return list;
     }
 
+    public void setSeveritePenalisation (double s) {
+    	severitePenalisation = s;
+    }
+    
+    public double getSeveritePenalisation () {
+    	return severitePenalisation;
+    }
 
     // ================== CALCULS RÉSEAU ==================
 
@@ -122,7 +130,9 @@ public class Triplet {
     }
 
     /** Coût global = dispersion + 10 × surcharge totale */
-    public double cout(){ return dispersion()+(10*surchargeTotale()); }
+    public double cout(){
+    	return dispersion()+(this.severitePenalisation*surchargeTotale()); 
+    }
 
 
     // ================== AFFICHAGE ==================

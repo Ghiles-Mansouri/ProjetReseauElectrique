@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import modele.Generateur;
 import modele.Maison;
-import modele.Triplet;
+import modele.Reseau;
 
 /**
  * Classe permettant de sauvegarder un réseau électrique dans un fichier texte
@@ -21,7 +21,7 @@ public class Sauvegarder {
      * @param reseau le réseau à sauvegarder
      * @throws IOException si une erreur d'écriture survient
      */
-    public static void sauvegarderReseau(String cheminFichier, Triplet reseau) throws IOException {
+    public static void sauvegarderReseau(String cheminFichier, Reseau reseau) throws IOException {
     	if (cheminFichier == null) {
     	
     	}
@@ -72,7 +72,7 @@ public class Sauvegarder {
      * @throws IOException si une erreur d'écriture survient
      * @throws IllegalArgumentException si un nom n'est pas alphanumérique
      */
-    public static void verifierNom(String cheminFichier, Triplet reseau)
+    public static void verifierNom(String cheminFichier, Reseau reseau)
             throws IOException, IllegalArgumentException {
 
        

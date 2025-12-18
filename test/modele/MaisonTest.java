@@ -1,10 +1,8 @@
 package modele;
 
-// Imports JUnit 5 (Jupiter)
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
 
 
 public class MaisonTest {
@@ -23,8 +21,7 @@ public class MaisonTest {
     }
     
     @Test
-    @DisplayName("Vérification du constructeur et des getters")
-    public void testConstructeur() {
+    public void testEtatInitial() {
         assertAll("Vérification des attributs initiaux",
             () -> assertEquals("MAISON1", maison1.getNom()),
             () -> assertEquals(TypeConsommation.NORMAL, maison1.getConsommation()),
@@ -33,7 +30,6 @@ public class MaisonTest {
     }
     
     @Test
-    @DisplayName("Vérification des setters")
     public void testSetters() {
         maison1.setNom("NouveauNom");
         maison1.setConsommation(TypeConsommation.FORTE);
@@ -45,7 +41,6 @@ public class MaisonTest {
     }
     
     @Test
-    @DisplayName("Test de l'égalité (insensible à la casse)")
     public void testEqualsInsensibleCasse() {
         Maison maisonMin = new Maison("maison1", TypeConsommation.NORMAL);
         Maison maisonMaj = new Maison("MAISON1", TypeConsommation.NORMAL);
@@ -54,10 +49,8 @@ public class MaisonTest {
     }
 
     @Test
-    @DisplayName("Test d'inégalité (noms différents ou objets invalides)")
     public void testNotEquals() {
         assertAll("Vérification des cas de non-égalité",
-            // Ici on utilise enfin maison2 !
             () -> assertNotEquals(maison1, maison2, "Deux maisons différentes ne doivent pas être égales."), 
             () -> assertNotEquals(maison1, null),
             () -> assertNotEquals(maison1, "Une Chaine")
@@ -65,7 +58,6 @@ public class MaisonTest {
     }
     
     @Test
-    @DisplayName("Test de cohérence du HashCode")
     public void testHashCode() {
         Maison maisonMin = new Maison("maison1", TypeConsommation.NORMAL);
         Maison maisonMaj = new Maison("MAISON1", TypeConsommation.NORMAL);
@@ -75,7 +67,6 @@ public class MaisonTest {
     }
     
     @Test
-    @DisplayName("Test de la représentation textuelle (toString)")
     public void testToString() {
         String str = maison1.toString();
         assertAll("Contenu de la chaîne toString",

@@ -3,21 +3,20 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Classe centrale representant le reseau electrique.
- * Gere les maisons, les generateurs ainsi que leurs connexions.
+ /**
+ * Classe centrale représentant le réseau.
+ * Gère les maisons, les générateurs ainsi que leurs connexions.
  */
+ public class Reseau {
 
-public class Reseau {
-
-    private HashMap<String,Maison> maisons;  /** HashMap pour stocker les maisons en passant son nom comme cle et l'objet en valeur, ce qui nous permet une recherche rapide, on accede directement a l'element souhaite, ce qui nous donne une complexite de O(1) */          
-    private HashMap<String,Generateur> generateurs;  /** HashMap pour stocker les generateurs en passant son nom (en minuscule) comme cle et l'objet en valeur, ce qui nous permet une recherche rapide, on accede directement a l'element souhaite, ce qui nous donne une complexite de O(1) */
-    private HashMap<Maison, Generateur> connexions; /** Connexion Maison -> Generateur */
-    private double severitePenalisation = 10.0; /** Severite de penalisation par defaut 10 */
+    private HashMap<String,Maison> maisons;  /** HashMap stockant les maisons par nom. L'utilisation du nom comme clé permet une recherche directe de l'objet avec une complexité de O(1) */          
+    private HashMap<String,Generateur> generateurs;  /** HashMap stockant les générateurs par nom. L'utilisation du nom comme clé permet une recherche directe de l'objet avec une complexité de O(1) */
+    private HashMap<Maison, Generateur> connexions; /** Connexion Maison -> Générateur */
+    private double severitePenalisation = 10.0; /** Sévérité de pénalisation par défaut 10 */
 
     /**
-     * Constructeur par defaut
-     * */
+     * Constructeur par défaut.
+     */
     public Reseau() { 
         this.maisons = new HashMap<>();
         this.generateurs = new HashMap<>();
@@ -26,9 +25,9 @@ public class Reseau {
 
 
     /**
-     * Ajoute une maison au reseau. 
-     * Utilise le nom de la maison comme cle pour la rapidite.
-     * @param maison (la maison a ajouter).
+     * Ajoute une maison au réseau. 
+     * Utilise le nom de la maison comme clé pour la rapidité.
+     * @param maison (la maison à ajouter).
      */
     public void ajouterMaison(Maison maison) { 
         maisons.put(maison.getNom().toLowerCase(), maison); 
@@ -42,9 +41,9 @@ public class Reseau {
         return new ArrayList<>(maisons.values()); }
 
     /**
-     * Recherche une maison par son nom (insensible a la casse) en O(1).
-     * @param nom (le nom de la maison a chercher).
-     * @return La maison trouvee, ou null si elle n'existe pas.
+     * Recherche une maison par son nom (insensible à la casse) en O(1).
+     * @param nom (le nom de la maison à chercher).
+     * @return La maison trouvée, ou null si elle n'existe pas.
      */ 
     public Maison getMaisonParNom(String nom) {
        return maisons.get(nom.toLowerCase());
@@ -52,26 +51,26 @@ public class Reseau {
 
 
     /**
-     * Ajoute un generateur au reseau. 
-     * Utilise le nom du generateur comme cle pour la rapidite.
-     * @param generateur le generateur a ajouter.
+     * Ajoute un générateur au réseau. 
+     * Utilise le nom du générateur comme clé pour la rapidité.
+     * @param generateur (le générateur à ajouter).
      */
     public void ajouterGenerateur(Generateur generateur) { 
         generateurs.put(generateur.getNom().toLowerCase(), generateur);
 }
 
     /**
-     * Retourne une copie de la liste des generateur (les valeurs de la Map).
-     * @return Une nouvelle ArrayList contenant les generateurs.
+     * Retourne une copie de la liste des générateurs (les valeurs de la Map).
+     * @return Une nouvelle ArrayList contenant les générateurs.
      */
     public ArrayList<Generateur> getGenerateurs() { 
         return new ArrayList<>(generateurs.values()); 
         }
 
     /**
-     * Recherche un generateur par son nom (insensible a la casse) en O(1).
-     * @param nom (le nom du generateur a chercher).
-     * @return Le generateur trouve, ou null si il n'existe pas.
+     * Recherche un générateur par son nom (insensible à la casse) en O(1).
+     * @param nom (le nom du générateur à chercher).
+     * @return Le générateur trouvé, ou null s'il n'existe pas.
      */
     public Generateur getGenerateurParNom(String nom) {
         return generateurs.get(nom.toLowerCase());
@@ -80,17 +79,17 @@ public class Reseau {
 
 
     /**
-     * Connecte une maison a un generateur. 
-     * Si la maison etait deja connectee, la connexion est mise a jour.
+     * Connecte une maison à un générateur. 
+     * Si la maison était déjà connectée, la connexion est mise à jour.
      * @param m La maison.
-     * @param g Le generateur de destination.
+     * @param g Le générateur de destination.
      */
     public void ajouterConnexion(Maison m, Generateur g) { 
         connexions.put(m, g); 
         }
 
     /**
-     * Supprime la connexion d'une maison donnee.
+     * Supprime la connexion d'une maison donnée.
      * @param m La maison dont on supprime la connexion.
      */
     public void supprimerConnexion(Maison m) { 
@@ -98,7 +97,7 @@ public class Reseau {
         }
 
     /**
-     * Retourne une copie de la Map complete les connexions (Maison - Generateur).
+     * Retourne une copie de la Map complète.
      * @return Une nouvelle HashMap contenant les connexions.
      */
     public HashMap<Maison, Generateur> getConnexions(){
@@ -106,27 +105,27 @@ public class Reseau {
         }
 
     /**
-     * Verifie si une maison est reliee a un generateur.
-     * @param m La maison a verifier.
-     * @return true si la maison est connectee, false sinon.
+     * Vérifie si une maison est reliée à un générateur.
+     * @param m La maison à vérifier.
+     * @return true si la maison est connectée, false sinon.
      */
     public boolean estConnectee(Maison m) { 
         return connexions.containsKey(m); 
         }
 
     /**
-     * Retourne le generateur auquel est reliee une maison.
+     * Retourne le générateur auquel est reliée une maison.
      * @param m La maison.
-     * @return Le generateur, ou null si la maison n'est pas connectee.
+     * @return Le générateur, ou null si la maison n'est pas connectée.
      */
     public Generateur getGenerateurDeMaison(Maison m){ 
         return connexions.get(m); 
         }
 
     /**
-     * Liste des maisons alimentees par un generateur donne.
-     * @param g Le generateur.
-     * @return Une liste des maisons connectees a ce generateur.
+     * Liste des maisons alimentées par un générateur donné.
+     * @param g Le générateur.
+     * @return Une liste des maisons connectées à ce générateur.
      */
     public ArrayList<Maison> getMaisonsDeGenerateur(Generateur g){
         ArrayList<Maison> list = new ArrayList<>();
@@ -136,16 +135,16 @@ public class Reseau {
     }
 
     /**
-     * Definit le coefficient de severite de penalisation (P dans la formule du cout).
-     * @param s La nouvelle valeur de severite.
+     * Définit le coefficient de sévérité de pénalisation (P dans la formule du coût).
+     * @param s La nouvelle valeur de sévérité.
      */
     public void setSeveritePenalisation (double s) {
         severitePenalisation = s;
     }
     
     /**
-     * Retourne le coefficient de severite de penalisation.
-     * @return La severite de penalisation.
+     * Retourne le coefficient de sévérité de pénalisation.
+     * @return La sévérité de pénalisation.
      */
     public double getSeveritePenalisation () {
         return severitePenalisation;
@@ -153,8 +152,8 @@ public class Reseau {
 
     
     /**
-     * Calcule le taux d'utilisation d'un generateur (charge consommee / capacite max).
-     * @param g Le generateur.
+     * Calcule le taux d'utilisation d'un générateur (charge consommée / capacité max).
+     * @param g Le générateur.
      * @return Le taux d'utilisation (valeur entre 0 et > 1.0 en cas de surcharge).
      */
     public double tauxUtilisation(Generateur g){
@@ -168,8 +167,8 @@ public class Reseau {
 
 
     /**
-     * Calcule la surcharge d'un generateur en pourcentage (0 si aucune surcharge).
-     * @param g Le generateur.
+     * Calcule la surcharge d'un générateur en pourcentage (0 si aucune surcharge).
+     * @param g Le générateur.
      * @return La surcharge (valeur >= 0).
      */
     public double surcharge(Generateur g){
@@ -183,7 +182,7 @@ public class Reseau {
 
 
     /**
-     * Calcule le taux moyen d'utilisation de tous les generateurs du reseau.
+     * Calcule le taux moyen d'utilisation de tous les générateurs du réseau.
      * @return Le taux moyen d'utilisation.
      */
     public double moyenneTauxUtilisation(){
@@ -197,8 +196,8 @@ public class Reseau {
 
 
     /**
-     * Calcule la dispersion du reseau (somme des ecarts absolus a la moyenne).
-     * Mesure l'equilibre de la charge.
+     * Calcule la dispersion du réseau (somme des écarts absolus à la moyenne).
+     * Mesure l'équilibre de la charge.
      * @return La dispersion.
      */
     public double dispersion(){
@@ -212,7 +211,7 @@ public class Reseau {
         
     
     /**
-     * Calcule la surcharge totale du reseau (somme des surcharges de tous les generateurs).
+     * Calcule la surcharge totale du réseau (somme des surcharges de tous les générateurs).
      * @return La surcharge totale.
      */
     public double surchargeTotale(){
@@ -225,25 +224,25 @@ public class Reseau {
 
     
     /**
-     * Calcule le cout global du reseau (Dispersion + P * Surcharge Totale)
-     * @return Le cout total.
+     * Calcule le coût global du réseau (Dispersion + P * Surcharge Totale).
+     * @return Le coût total.
      */
     public double cout(){
         return dispersion()+(this.severitePenalisation*surchargeTotale()); 
     }
 
     /**
-     * Fournit une representation textuelle complete de l'etat du reseau.
-     * @return Une chaine de caracteres detaillant les generateurs, les maisons connectees et les statistiques.
+     * Fournit une représentation textuelle complète de l'état du réseau.
+     * @return Une chaîne de caractères détaillant les générateurs, les maisons connectées et les statistiques.
      */
     @Override
     public String toString(){
         StringBuilder sb=new StringBuilder();
-        sb.append("\n                  RESEAU ELECTRIQUE \n\n");
+        sb.append("\n                  RÉSEAU ÉLECTRIQUE \n\n");
 
 
-        sb.append("GENERATEURS:\n");
-        if(generateurs.isEmpty()) sb.append(" Aucun generateur\n");
+        sb.append("GÉNÉRATEURS:\n");
+        if(generateurs.isEmpty()) sb.append(" Aucun générateur\n");
         else {
             for(Generateur g:generateurs.values()){
                 sb.append(" Nom : ").append(g.getNom()).append("\n Capacité : (")
@@ -256,25 +255,13 @@ public class Reseau {
                     sb.append(" SURCHARGE : ").append(String.format("%.1f",surcharge(g)*100)).append("% !!!\n");
 
                 ArrayList<Maison> lm=getMaisonsDeGenerateur(g);
-                if(lm.isEmpty()) sb.append(" -> Aucune maison reliee\n");
+                if(lm.isEmpty()) sb.append(" -> Aucune maison reliée\n");
                 else{
-                    sb.append(" -> Maisons reliees:\n");
+                    sb.append(" -> Maisons reliées:\n");
                     for(Maison m:lm) sb.append("   - ").append(m.getNom())
                                              .append(" (").append(m.getConsommation()).append(")\n");
                 }
-                sb.append("\n");
             }
-        }
-
-    
-        sb.append("\nMAISONS NON CONNECTEES:\n");
-        boolean aucune=true;
-        for(Maison m:maisons.values()) {
-            if(!estConnectee(m)){ sb.append(" - ").append(m.getNom()).append("\n"); aucune=false; 
-            }
-            }
-        if(aucune) {
-            sb.append("Aucune\n");
         }
 
         return sb.toString();

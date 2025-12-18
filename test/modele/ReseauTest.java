@@ -1,10 +1,8 @@
 package modele;
 
-// Imports JUnit 5 (Jupiter)
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
 import java.util.ArrayList;
 
 public class ReseauTest {
@@ -20,13 +18,12 @@ public class ReseauTest {
         gen1 = new Generateur("GEN1", 60);
         gen2 = new Generateur("GEN2", 45);
         
-        maison1 = new Maison("MAISON1", TypeConsommation.NORMAL); // 20kW
-        maison2 = new Maison("MAISON2", TypeConsommation.BASSE);  // 10kW
+        maison1 = new Maison("MAISON1", TypeConsommation.NORMAL); 
+        maison2 = new Maison("MAISON2", TypeConsommation.BASSE);  
     }
     
     @Test
-    @DisplayName("Vérification de l'état initial du réseau")
-    public void testConstructeurVide() {
+    public void testEtatInitial() {
         assertAll("Listes initiales vides",
             () -> assertTrue(reseau.getMaisons().isEmpty()),
             () -> assertTrue(reseau.getGenerateurs().isEmpty()),
@@ -35,7 +32,6 @@ public class ReseauTest {
     }
     
     @Test
-    @DisplayName("Test d'ajout et recherche d'entités")
     public void testAjoutEntites() {
         reseau.ajouterGenerateur(gen1);
         reseau.ajouterMaison(maison1);
@@ -48,7 +44,6 @@ public class ReseauTest {
     }
     
     @Test
-    @DisplayName("Gestion des connexions (Ajout/Suppression)")
     public void testConnexions() {
         reseau.ajouterConnexion(maison1, gen1);
         
@@ -60,33 +55,26 @@ public class ReseauTest {
     }
     
     @Test
-    @DisplayName("Calcul de la surcharge avec dépassement")
     public void testSurchargeAvecDepassement() {
-        Generateur genPetit = new Generateur("PETIT", 25); // 25kW
+        Generateur genPetit = new Generateur("PETIT", 25);
         reseau.ajouterGenerateur(genPetit);
         
-        // 20+10 = 30kW sur un générateur de 25kW
         reseau.ajouterConnexion(maison1, genPetit);
         reseau.ajouterConnexion(maison2, genPetit);
         
-        // Formule : (30-25)/25 = 0.2
         assertEquals(0.2, reseau.surcharge(genPetit), 0.001);
     }
     
     @Test
-    @DisplayName("Calcul de la dispersion (équilibre de charge)")
     public void testDispersion() {
-        reseau.ajouterGenerateur(gen1); // 60kW
-        reseau.ajouterGenerateur(gen2); // 45kW
-        reseau.ajouterConnexion(maison1, gen1); // Taux G1: 20/60 = 0.333 | G2: 0
+        reseau.ajouterGenerateur(gen1); 
+        reseau.ajouterGenerateur(gen2); 
+        reseau.ajouterConnexion(maison1, gen1); 
         
-        // Moyenne : (0.333 + 0) / 2 = 0.1665
-        // Ecart : |0.333 - 0.1665| + |0 - 0.1665| = 0.333
         assertEquals(0.333, reseau.dispersion(), 0.01);
     }
     
     @Test
-    @DisplayName("Calcul du coût total (Dispersion + K * Surcharge)")
     public void testCout() {
         reseau.setSeveritePenalisation(10.0);
         reseau.ajouterGenerateur(gen1);
@@ -101,7 +89,6 @@ public class ReseauTest {
     }
     
     @Test
-    @DisplayName("Récupération des maisons par générateur")
     public void testGetMaisonsDeGenerateur() {
         reseau.ajouterConnexion(maison1, gen1);
         reseau.ajouterConnexion(maison2, gen1);
@@ -115,7 +102,6 @@ public class ReseauTest {
     }
 
     @Test
-    @DisplayName("Test de la robustesse de toString")
     public void testToString() {
         reseau.ajouterGenerateur(gen1);
         reseau.ajouterMaison(maison1);
@@ -123,7 +109,7 @@ public class ReseauTest {
         
         String output = reseau.toString();
         assertAll("Présence des mots clés dans l'affichage",
-            () -> assertTrue(output.contains("RESEAU ELECTRIQUE")),
+            () -> assertTrue(output.contains("RÉSEAU ÉLECTRIQUE")),
             () -> assertTrue(output.contains("GEN1")),
             () -> assertTrue(output.contains("kW"))
         );

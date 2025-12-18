@@ -3,7 +3,6 @@ package io;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.io.TempDir;
 import modele.Reseau;
 import modele.Maison;
@@ -28,7 +27,6 @@ public class SauvegarderTest {
     }
 
     @Test
-    @DisplayName("Sauvegarde réussie : Vérification du format et de l'ordre")
     public void testSauvegardeValide() throws IOException {
         // Préparation des données
         Generateur g = new Generateur("G1", 100);
@@ -55,7 +53,6 @@ public class SauvegarderTest {
     }
 
     @Test
-    @DisplayName("Erreur : Nom de générateur non alphanumérique")
     public void testValidationNomInvalideGenerateur() {
         reseau.ajouterGenerateur(new Generateur("G_1", 100)); // "_" n'est pas alphanumérique
         
@@ -69,7 +66,6 @@ public class SauvegarderTest {
     }
 
     @Test
-    @DisplayName("Erreur : Nom de maison vide ou nul")
     public void testValidationNomVide() {
         reseau.ajouterMaison(new Maison("", TypeConsommation.BASSE));
         
@@ -81,7 +77,6 @@ public class SauvegarderTest {
     }
 
     @Test
-    @DisplayName("Test de la méthode de filtrage alphanumérique (Indirectement)")
     public void testAlphanumeriqueComplet() {
         // Teste avec un nom valide mais complexe
         reseau.ajouterGenerateur(new Generateur("Gen123XYZ", 500));

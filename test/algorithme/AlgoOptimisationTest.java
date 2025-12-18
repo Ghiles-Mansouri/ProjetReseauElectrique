@@ -2,7 +2,6 @@ package algorithme;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.BeforeEach;
 import modele.Reseau;
 import modele.Maison;
@@ -19,7 +18,6 @@ public class AlgoOptimisationTest {
     }
 
     @Test
-    @DisplayName("Test de convergence : Le coût final doit être inférieur au coût initial aléatoire")
     public void testConvergence() {
         // Configuration avec un déséquilibre flagrant
         Generateur g1 = new Generateur("G1", 100);
@@ -47,7 +45,6 @@ public class AlgoOptimisationTest {
     }
 
     @Test
-    @DisplayName("Test de l'optimum global : Cas simple à Coût 0.0")
     public void testOptimumGlobalCasSimple() {
         // 2 générateurs identiques, 2 maisons identiques
         Generateur g1 = new Generateur("G1", 50);
@@ -63,12 +60,10 @@ public class AlgoOptimisationTest {
         // Dans ce cas, la solution parfaite est 1 maison par générateur
         Reseau optimise = AlgoOptimisation.optimiser(reseau);
 
-        assertEquals(0.0, optimise.cout(), 0.001, 
-            "Sur un cas aussi simple et équilibré, l'algorithme doit trouver le coût 0.0.");
+        assertEquals(0.0, optimise.cout(), 0.001,"Sur un cas aussi simple et équilibré, l'algorithme doit trouver le coût 0.0.");
     }
 
     @Test
-    @DisplayName("Test de robustesse : Réseau sans générateurs")
     public void testReseauVide() {
         // On n'ajoute rien au réseau
         // L'algorithme doit gérer le cas sans crash (grâce à tes vérifications if isEmpty)
@@ -78,7 +73,6 @@ public class AlgoOptimisationTest {
     }
 
     @Test
-    @DisplayName("Vérification de la non-altération du réseau original")
     public void testNonAlterationOriginal() {
         Generateur g = new Generateur("G", 100);
         Maison m = new Maison("M", TypeConsommation.NORMAL);

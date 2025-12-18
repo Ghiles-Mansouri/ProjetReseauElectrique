@@ -16,7 +16,7 @@ public class Generateur {
     /**
      * Constructeur du générateur.
      */
-    public Generateur(String nom, int capaciteMax) {//Constructeur
+    public Generateur(String nom, int capaciteMax) {
         this.nom = nom;
         this.capaciteMax = capaciteMax;
     }
@@ -26,44 +26,44 @@ public class Generateur {
      * Getter qui retourne le nom du generateur.
      * @return Le nom du générateur.
      */
-    public String getNom() {//Getter qui retourne le nom du generateur
+    public String getNom() {
         return nom;
     }
 
     /**
-     * Setter pour modifier le nom du generateur.
+     * Setter pour modifier le nom du générateur.
      * @param nom Le nouveau nom du générateur.
      */
-    public void setNom(String nom) {//Setter pour modifier le nom du generateur
+    public void setNom(String nom) {
         this.nom = nom;
     }
 
     /**
-     * Getter pour retourner la capacite maximale du generateur.
+     * Getter pour retourner la capacité maximale du générateur.
      * @return La capacité maximale en kW.
      */
-    public int getCapaciteMax() {//Getter pour retourner la capacite maximale du generateur
+    public int getCapaciteMax() {
         return capaciteMax;
     }
 
     /**
-     * Setter pour modifier la capacite maximale.
+     * Setter pour modifier la capacité maximale.
      * @param capaciteMax La nouvelle capacité maximale en kW.
      */
-    public void setCapaciteMax(int capaciteMax) {//Setter pour modifier la capacite maximale 
+    public void setCapaciteMax(int capaciteMax) {
         this.capaciteMax = capaciteMax;
     }
 
     
     
     /**
-     * Redifinition de equals qui compare deux generateur par leur noms (insensible a la casse).
-     * L'égalité est basee uniquement sur le nom.
+     * Redéfinition de equals qui compare deux générateur par leur noms (insensible à la casse).
+     * L'égalité est basée uniquement sur le nom.
      * @param obj (l'objet à comparer).
      * @return true si les noms sont identiques, false sinon.
      */
     @Override
-    public boolean equals(Object obj) {//Redifinition de equals qui compare deux generateur par leur noms (insensible a la casse)
+    public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Generateur generateur = (Generateur) obj;
@@ -72,19 +72,19 @@ public class Generateur {
 
     
     /**
-     * Redifinition de hashCode. 
+     * Redéfinition de hashCode. 
      * Calcule le hash code basé sur le nom (insensible à la casse) 
      * Pour garantir la cohérence avec la méthode equals.
      * @return Le hash code.
      */
     @Override
-    public int hashCode() {//Redifinition de hashCode
+    public int hashCode() {
         return Objects.hash(nom.toLowerCase());
     }
 
     
     /**
-     * Representation textuelle du générateur.
+     * Représentation textuelle du générateur.
      * @return La chaîne de caractères représentant le générateur.
      */
     @Override

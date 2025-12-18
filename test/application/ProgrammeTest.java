@@ -2,61 +2,62 @@ package application;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
 public class ProgrammeTest {
 
-    /**
-     * Utilitaire pour simuler la saisie au clavier.
-     */
     private void simulerSaisie(String data) {
-        InputStream in = new ByteArrayInputStream(data.getBytes());
+        // Ajout de "3\n" à la fin pour s'assurer que le programme finit toujours par quitter
+        InputStream in = new ByteArrayInputStream((data + "\n3\n").getBytes());
         System.setIn(in);
     }
 
     @Test
-    @DisplayName("Test du flux de sortie (Quitter le programme)")
-    public void testQuitterProgramme() {
-        // On simule l'entrée "3" (Quitter) dans le Menu 2
-        // Note: Comme start() sans arguments lance le Menu 1, 
-        // on teste ici une méthode spécifique ou le comportement global.
+    public void testScenarioManuelComplet() {
+        // Scénario simulé :
+        // 1 G1 100 -> Ajoute générateur
+        // 2 M1 NORMAL -> Ajoute maison
+        // 3 M1 G1 -> Connecte
+        // 6 -> Valide et passe au menu 2
+        // 3 -> Quitte le menu 2
+        // 7 -> Quitte le menu 1 (sécurité)
+        String scenario = "1\nG1 100\n2\nM1 NORMAL\n3\nM1 G1\n6\n3\n7";
+        simulerSaisie(scenario);
         
-        simulerSaisie("3\n"); 
         Programme p = new Programme();
-        
-        // On vérifie que start() s'exécute sans erreur jusqu'à la fin
-        assertDoesNotThrow(() -> p.start(new String[]{"fichier_inexistant.txt", "10.0"}));
+        assertDoesNotThrow(() -> p.start(new String[]{}));
     }
 
     @Test
-    @DisplayName("Test de la logique de validation du réseau complet")
-    public void testVerifierReseauCompletLogic() {
-        // Ce test vérifie une méthode privée via un scénario (ou on la passe en protected pour le test)
-        // Ici, on va tester la réaction du Menu 1 face à un réseau vide
-        
-        // Simulation : Choix 6 (Valider) puis 7 (qui n'existe pas pour forcer l'erreur)
-        // Mais comme choix 6 appelle menuPartie2 si valide, on teste le blocage.
-        simulerSaisie("6\n7\n"); 
-        
-        // On ne peut pas facilement tester les System.err, mais on vérifie que le code 
-        // ne crash pas quand l'utilisateur fait des choix invalides.
-        assertDoesNotThrow(() -> {
-            // Test avec un argument invalide pour forcer le passage au menu manuel
-            new Programme().start(new String[]{"test"}); 
-        });
+    public void testEntreeInvalide() {
+        // On tape "abc" au lieu d'un choix de menu, puis on quitte
+        simulerSaisie("abc\n7");
+        Programme p = new Programme();
+        assertDoesNotThrow(() -> p.start(new String[]{}));
     }
 
     @Test
-    @DisplayName("Test de robustesse : Arguments de ligne de commande")
-    public void testArgumentsInvalides() {
+    public void testArgumentsFichier() {
         Programme p = new Programme();
         
-        // Cas 1 : Trop d'arguments
-        assertDoesNotThrow(() -> p.start(new String[]{"a", "b", "c"}));
+        // Fichier inexistant : doit afficher une erreur et basculer en manuel
+        // On simule "7" pour quitter le menu manuel qui va s'ouvrir
+        simulerSaisie("7");
+        assertDoesNotThrow(() -> p.start(new String[]{"inexistant.txt", "10.0"}));
+    }
+
+    @Test
+    public void testModifsConnexions() {
+        // 1. Ajouter Gen et Maison
+        // 3. Connecter
+        // 5. Supprimer
+        // 4. Modifier (test de l'erreur car déconnectée)
+        // 7. Quitter
+        String scenario = "1\nG1 100\n2\nM1 NORMAL\n3\nM1 G1\n5\nM1\n4\nM1\n7";
+        simulerSaisie(scenario);
         
-        // Cas 2 : Séverité non numérique
-        assertDoesNotThrow(() -> p.start(new String[]{"reseau.txt", "pas_un_nombre"}));
+        Programme p = new Programme();
+        assertDoesNotThrow(() -> p.start(new String[]{}));
     }
 }

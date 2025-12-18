@@ -2,7 +2,6 @@ package io;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.io.TempDir;
 import modele.Reseau;
 import java.io.IOException;
@@ -12,12 +11,11 @@ import java.util.List;
 
 public class ParserTest {
 
-    // JUnit 5 crée et supprime automatiquement ce dossier temporaire
+    
     @TempDir
     Path tempDir;
 
     @Test
-    @DisplayName("Test de chargement réussi (Fichier valide)")
     public void testChargementValide() throws IOException {
         Path fichier = tempDir.resolve("reseau_valide.txt");
         List<String> lignes = List.of(
@@ -37,7 +35,6 @@ public class ParserTest {
     }
 
     @Test
-    @DisplayName("Erreur : Point final manquant")
     public void testManquePointFinal() throws IOException {
         Path fichier = tempDir.resolve("erreur_point.txt");
         Files.write(fichier, List.of("generateur(G1, 100)")); // Pas de point
@@ -49,7 +46,6 @@ public class ParserTest {
     }
 
     @Test
-    @DisplayName("Erreur : Ordre non respecté (Maison avant Générateur)")
     public void testOrdreInvalide() throws IOException {
         Path fichier = tempDir.resolve("erreur_ordre.txt");
         Files.write(fichier, List.of(
@@ -61,7 +57,6 @@ public class ParserTest {
     }
 
     @Test
-    @DisplayName("Erreur : Maison définie deux fois")
     public void testDoublonMaison() throws IOException {
         Path fichier = tempDir.resolve("doublon.txt");
         Files.write(fichier, List.of(
@@ -76,7 +71,6 @@ public class ParserTest {
     }
 
     @Test
-    @DisplayName("Erreur : Contrainte Partie 1 (Maison non connectée)")
     public void testMaisonNonConnectee() throws IOException {
         Path fichier = tempDir.resolve("non_connectee.txt");
         Files.write(fichier, List.of(
@@ -92,7 +86,6 @@ public class ParserTest {
     }
 
     @Test
-    @DisplayName("Erreur : Type de consommation inconnu")
     public void testConsommationInvalide() throws IOException {
         Path fichier = tempDir.resolve("conso_bad.txt");
         Files.write(fichier, List.of(

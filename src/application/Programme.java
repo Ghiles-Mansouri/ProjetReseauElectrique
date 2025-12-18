@@ -55,20 +55,19 @@ public class Programme {
 	    } 
 	    
 	    // CAS 2 : MODE MANUEL (0 argument ou erreur dans le cas précédent)
-	    // Si l'utilisateur donne 1 argument ou plus de 2, on affiche un petit rappel
-	    else if (args.length != 0) {
-	        System.out.println("Note : Pour charger un fichier, passez 2 arguments (Fichier Sévérité).");
+	    // Si l'utilisateur donne 1 argument ou plus de 2, on affiche une erreur
+	    else if (args.length == 0) {
+	    	 System.out.println("\nLancement du mode manuel (Sévérité par défaut : 10.0).");
+		     reseau.setSeveritePenalisation(10.0);
+		     menuPartie1(sc, reseau);
 	    }
-
+	 
 	    
 	    if (modeFichierValide) {
 	        // Accès direct aux outils d'optimisation
 	        menuPartie2(sc, reseau);
 	    } else {
-	        // Initialisation par défaut et passage au menu d'édition
-	        System.out.println("\nLancement du mode manuel (Sévérité par défaut : 10.0).");
-	        reseau.setSeveritePenalisation(10.0);
-	        menuPartie1(sc, reseau);
+	    	System.err.println("Note : Pour charger un fichier, passez 2 arguments (Fichier + Sévérité).");
 	    }
 
 	    sc.close();
@@ -136,7 +135,7 @@ public class Programme {
                 }
                 
                 System.out.println(t.toString());
-                System.out.println("Le coût du réseau est : "+t.cout()); 
+                System.out.printf("Le coût du réseau est : %.3f\n",t.cout()); 
                 // Si on arrive ici, c'est que le réseau est complet
                 System.out.println("\nPassage en mode optimisation");
                 menuPartie2(sc, t);
@@ -178,11 +177,11 @@ public class Programme {
 
                case 1:
             	   double debut = System.currentTimeMillis();
-             System.out.println("\nRESOLUTION AUTOMATIQUE ");
-             // Appel à la classe AlgoOptimisation
-             t = algorithme.AlgoOptimisation.optimiser(t); 
+                   System.out.println("\nRÉSOLUTION AUTOMATIQUE \n");
+                   // Appel à la classe AlgoOptimisation
+                   t = algorithme.AlgoOptimisation.optimiser(t); 
                    double fin = System.currentTimeMillis();
-                   System.out.println("Le temps d'execution est : " +(fin-debut)+" ms");
+                   System.out.println("Le temps d'execution est : " +(fin-debut)+" ms\n");
                break;
              
                 case 2:

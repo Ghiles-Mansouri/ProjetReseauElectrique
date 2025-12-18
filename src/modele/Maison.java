@@ -2,15 +2,15 @@ package modele;
 import java.util.Objects;
 
 /**
- * Classe sui represente la maison dans le reseau.
- * Elle est caracterisee par son nom et son type de consommation.
+ * Classe qui représente la maison dans le réseau.
+ * Elle est caracterisée par son nom et son type de consommation.
  */
 public class Maison {
 
     /** Nom de la maison. */
     private String nom;//Nom de la maison
     
-    /** Enum qui represente le niveau de consommation de la maison. */
+    /** Enum qui représente le niveau de consommation de la maison. */
     private TypeConsommation consommation;//Enum qui represente la consommation de la maison
 
     /**
@@ -57,7 +57,7 @@ public class Maison {
     }
 
     /**
-     * Redifinition de equals qui compare deux maisons par leur noms (insensible a la casse).
+     * Redéfinition de equals qui compare deux maisons par leur noms (insensible à la casse).
      * L'égalité est basée uniquement sur le nom.
      * @param obj L'objet à comparer.
      * @return true si les noms sont identiques, false sinon.
@@ -71,7 +71,8 @@ public class Maison {
     }
 
     /**
-     * Redifinition de hashCode. Calcule le hash code base sur le nom (insensible à la casse)
+     * Redéfinition de hashCode. 
+     * Calcule le hash code basé sur le nom (insensible à la casse)
      * pour garantir la cohérence avec la méthode equals.
      * @return Le hash code.
      */
@@ -81,8 +82,7 @@ public class Maison {
     }
 
     /**
-     * Représentation textuelle de la maison 
-     * (ex: Maison1 (NORMAL - 20 kW)).
+     * Représentation textuelle de la maison
      * @return La chaîne de caractères représentant la maison.
      */
     @Override

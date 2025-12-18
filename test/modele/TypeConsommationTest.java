@@ -2,12 +2,10 @@ package modele;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
 
 public class TypeConsommationTest {
 
     @Test
-    @DisplayName("Vérification des valeurs numériques de l'Enum")
     public void testValeursConsommation() {
         assertAll("Intégrité des données de consommation",
             () -> assertEquals(10, TypeConsommation.BASSE.getConsommation(), "BASSE doit valoir 10 kW"),
@@ -17,7 +15,6 @@ public class TypeConsommationTest {
     }
 
     @Test
-    @DisplayName("Vérification de la structure de l'Enum")
     public void testStructureEnum() {
         // Vérifie que nous avons exactement 3 niveaux de consommation
         assertEquals(3, TypeConsommation.values().length, "L'Enum doit contenir exactement 3 constantes");

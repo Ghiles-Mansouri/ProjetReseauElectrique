@@ -3,7 +3,6 @@ package modele;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
 
 public class GenerateurTest {
     
@@ -17,8 +16,7 @@ public class GenerateurTest {
     }
     
     @Test
-    @DisplayName("Vérification du constructeur et des getters")
-    public void testConstructeur() {
+    public void testEtatInitial() {
         assertAll("Vérification des attributs",
             () -> assertEquals("GEN1", generateur1.getNom()),
             () -> assertEquals(60, generateur1.getCapaciteMax())
@@ -26,7 +24,6 @@ public class GenerateurTest {
     }
     
     @Test
-    @DisplayName("Vérification des setters")
     public void testSetters() {
         generateur1.setNom("NouveauNom");
         generateur1.setCapaciteMax(150);
@@ -38,25 +35,21 @@ public class GenerateurTest {
     }
     
     @Test
-    @DisplayName("Test de l'égalité (insensible à la casse)")
     public void testEquals() {
         Generateur genMin = new Generateur("gen1", 50);
         
         assertAll("Cas d'égalité et d'inégalité",
-            // Test d'égalité (insensible à la casse)
-            () -> assertTrue(generateur1.equals(genMin), "GEN1 devrait être égal à gen1"),
             
-            // Utilisation de generateur2 pour ÉVITER LE WARNING
+            () -> assertTrue(generateur1.equals(genMin), "GEN1 devrait être égal à gen1"),
+       
             () -> assertNotEquals(generateur1, generateur2, "GEN1 et gen2 sont différents"),
             
-            // Test avec null et autre type
             () -> assertNotEquals(generateur1, null),
             () -> assertNotEquals(generateur1, "Une chaine")
         );
     }
     
     @Test
-    @DisplayName("Test de cohérence du HashCode")
     public void testHashCode() {
         Generateur genMin = new Generateur("gen1", 60);
         assertEquals(generateur1.hashCode(), genMin.hashCode(), 
@@ -64,7 +57,6 @@ public class GenerateurTest {
     }
     
     @Test
-    @DisplayName("Test de la représentation textuelle")
     public void testToString() {
         String str = generateur1.toString();
         assertAll("Contenu du toString",

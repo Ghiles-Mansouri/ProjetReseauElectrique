@@ -25,10 +25,7 @@ public class AlgoOptimisation {
         
         Reseau meilleurReseauGlobal = null;
         double meilleurCoutGlobal = Double.MAX_VALUE;
-        
-        // --- Affichage Minimal au Démarrage (Optionnel, peut être supprimé si trop de détails) ---
-        // System.out.println("--- DÉMARRAGE OPTIMISATION (Hill Climbing avec 10 Redémarrages) ---");
-        
+      
         // Boucle externe pour les redémarrages
         for (int r = 1; r <= NB_REDEMARRAGES; r++) {
             
@@ -41,7 +38,7 @@ public class AlgoOptimisation {
             double coutActuel = reseauCourant.cout();
             int cyclesSansAmelioration = 0;
             
-            // --- CŒUR DU HILL CLIMBING ---
+            //CŒUR DU HILL CLIMBING
             while (cyclesSansAmelioration < MAX_CYCLES_SANS_AMELIORATION) {
                 
                 double meilleurCoutCycle = coutActuel;

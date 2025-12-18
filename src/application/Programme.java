@@ -42,7 +42,7 @@ public class Programme {
 	            reseau.setSeveritePenalisation(severite);
 
 	            System.out.println("Réseau chargé avec succès depuis : " + cheminFichier);
-	            System.out.println("Sévérité appliquée : " + severite);
+	            System.out.println("Sévérité appliquée : " + severite+"\n");
 	            modeFichierValide = true;
 	            
 	        } catch (NumberFormatException e) {
@@ -55,21 +55,22 @@ public class Programme {
 	    } 
 	    
 	    // CAS 2 : MODE MANUEL (0 argument ou erreur dans le cas précédent)
-	    // Si l'utilisateur donne 1 argument ou plus de 2, on affiche une erreur
 	    else if (args.length == 0) {
-	    	 System.out.println("\nLancement du mode manuel (Sévérité par défaut : 10.0).");
+	    	 System.out.println("Lancement du mode manuel (Sévérité par défaut : 10.0).");
 		     reseau.setSeveritePenalisation(10.0);
 		     menuPartie1(sc, reseau);
+	    }
+	 // Si l'utilisateur donne 1 argument ou plus de 2, on affiche une erreur
+	    else {
+	    	System.err.println("Note : Pour charger un fichier, passez 2 arguments (Fichier + Sévérité).");
 	    }
 	 
 	    
 	    if (modeFichierValide) {
 	        // Accès direct aux outils d'optimisation
 	        menuPartie2(sc, reseau);
-	    } else {
-	    	System.err.println("Note : Pour charger un fichier, passez 2 arguments (Fichier + Sévérité).");
 	    }
-
+	    
 	    sc.close();
 	}
 
@@ -124,7 +125,7 @@ public class Programme {
 
                 // Vérification : l'algorithme doit opérer sur un réseau complet
                 if (!verifierReseauComplet(t)) {
-                    System.err.println("\nLe réseau n'est pas complet. Connectez toutes les maisons avant d'optimiser.");
+                    System.err.println("\nLe réseau n'est pas complet.");
                     
                     // IMPORTANT : On change 'choix' pour qu'il ne soit plus égal à 7.
                     // Ainsi, la condition du 'while' restera vraie et le Menu 1 s'affichera à nouveau.
@@ -135,9 +136,9 @@ public class Programme {
                 }
                 
                 System.out.println(t.toString());
-                System.out.printf("Le coût du réseau est : %.3f\n",t.cout()); 
+                System.out.printf("Le coût du réseau est : %.3f\n\n",t.cout()); 
                 // Si on arrive ici, c'est que le réseau est complet
-                System.out.println("\nPassage en mode optimisation");
+                System.out.println("\nPassage en mode optimisation \n");
                 menuPartie2(sc, t);
                 
                 // On quitte le Menu 1 définitivement
@@ -160,7 +161,7 @@ public class Programme {
 
         while(true){
 
-            // Affiche le coût actuel dans le titre du menu
+        	System.out.println("  MENU 2 : OPTIMISATION");
             System.out.println("1) Resolution automatique");
             System.out.println("2) Sauvegarder reseau"); 
             System.out.println("3) Quitter le programme");
@@ -176,8 +177,8 @@ public class Programme {
             switch(c){
 
                case 1:
-            	   double debut = System.currentTimeMillis();
                    System.out.println("\nRÉSOLUTION AUTOMATIQUE \n");
+            	   double debut = System.currentTimeMillis();
                    // Appel à la classe AlgoOptimisation
                    t = algorithme.AlgoOptimisation.optimiser(t); 
                    double fin = System.currentTimeMillis();
@@ -188,7 +189,7 @@ public class Programme {
                     System.out.print("Nom du fichier de sauvegarde : ");
                     String fichier = sc.nextLine();
 
-                    // Vérification P1 avant sauvegarde
+                    // Vérification avant sauvegarde
                     if (!verifierReseauComplet(t)) {
                         System.err.println("Le réseau n'est pas conforme.");
                         break;
@@ -390,7 +391,7 @@ public class Programme {
         Generateur ancienGen = t.getGenerateurDeMaison(maison);
         System.out.println("Maison actuellement connectée à : " + ancienGen.getNom());
         
-        System.out.print("Entrer le nom du NOUVEAU générateur : ");
+        System.out.print("Entrer le nom du nouveau générateur : ");
         String nomNouveauGen = sc.nextLine().trim();
         
         Generateur nouveauGen = t.getGenerateurParNom(nomNouveauGen);
@@ -400,7 +401,7 @@ public class Programme {
             return;
         }
         
-        //Supprimer l'ancienne connexion (sécurité, bien que put la remplace)
+        //Supprimer l'ancienne connexion
         t.supprimerConnexion(maison); 
         
         //Ajouter la nouvelle

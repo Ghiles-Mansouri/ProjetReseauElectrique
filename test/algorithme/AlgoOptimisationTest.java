@@ -3,21 +3,32 @@ package algorithme;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import modele.Reseau;
 import modele.Maison;
 import modele.Generateur;
 import modele.TypeConsommation;
 
+/**
+ * Tests unitaires de la classe Parser
+ * */
 public class AlgoOptimisationTest {
 
     private Reseau reseau;
 
+    /**
+     * Initialisation avant chaque test.
+     */
     @BeforeEach
     public void setUp() {
         reseau = new Reseau();
     }
 
+    /**
+     * Test de convergence de l'algorithme.
+     */
     @Test
+    @DisplayName("Test de convergence")
     public void testConvergence() {
         // Configuration avec un déséquilibre flagrant
         Generateur g1 = new Generateur("G1", 100);
@@ -44,7 +55,11 @@ public class AlgoOptimisationTest {
             "L'algorithme aurait dû trouver une meilleure configuration que la surcharge totale sur un seul générateur.");
     }
 
+    /**
+     * Test d'optimum global sur un cas simple.
+     */
     @Test
+    @DisplayName("Test d'optimum global cas simple")
     public void testOptimumGlobalCasSimple() {
         // 2 générateurs identiques, 2 maisons identiques
         Generateur g1 = new Generateur("G1", 50);
@@ -63,7 +78,11 @@ public class AlgoOptimisationTest {
         assertEquals(0.0, optimise.cout(), 0.001,"Sur un cas aussi simple et équilibré, l'algorithme doit trouver le coût 0.0.");
     }
 
+    /**
+     * Test avec réseau vide.
+     */
     @Test
+    @DisplayName("Test avec réseau vide")
     public void testReseauVide() {
         // On n'ajoute rien au réseau
         // L'algorithme doit gérer le cas sans crash (grâce à tes vérifications if isEmpty)
@@ -72,7 +91,11 @@ public class AlgoOptimisationTest {
         });
     }
 
+    /**
+     * Test de non-altération de l'original.
+     */
     @Test
+    @DisplayName("Test de non-altération de l'original")
     public void testNonAlterationOriginal() {
         Generateur g = new Generateur("G", 100);
         Maison m = new Maison("M", TypeConsommation.NORMAL);

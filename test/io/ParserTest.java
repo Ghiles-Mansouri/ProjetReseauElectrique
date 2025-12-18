@@ -2,20 +2,28 @@ package io;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.io.TempDir;
+
 import modele.Reseau;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+/**
+ * Tests unitaires de la classe Parser
+ * */
 public class ParserTest {
 
-    
     @TempDir
     Path tempDir;
 
+    /**
+     * Test du chargement d'un fichier valide.
+     */
     @Test
+    @DisplayName("Chargement d'un fichier valide")
     public void testChargementValide() throws IOException {
         Path fichier = tempDir.resolve("reseau_valide.txt");
         List<String> lignes = List.of(
@@ -34,7 +42,11 @@ public class ParserTest {
         );
     }
 
+    /**
+     * Test avec point final manquant.
+     */
     @Test
+    @DisplayName("Point final manquant")
     public void testManquePointFinal() throws IOException {
         Path fichier = tempDir.resolve("erreur_point.txt");
         Files.write(fichier, List.of("generateur(G1, 100)")); // Pas de point
@@ -45,7 +57,11 @@ public class ParserTest {
         assertTrue(ex.getMessage().contains("Manque le point final"), "Le message d'erreur doit mentionner le point.");
     }
 
+    /**
+     * Test avec ordre invalide.
+     */
     @Test
+    @DisplayName("Ordre invalide")
     public void testOrdreInvalide() throws IOException {
         Path fichier = tempDir.resolve("erreur_ordre.txt");
         Files.write(fichier, List.of(
@@ -56,7 +72,11 @@ public class ParserTest {
         assertThrows(IllegalArgumentException.class, () -> Parser.chargerReseau(fichier.toString()));
     }
 
+    /**
+     * Test avec doublon de maison.
+     */
     @Test
+    @DisplayName("Doublon de maison")
     public void testDoublonMaison() throws IOException {
         Path fichier = tempDir.resolve("doublon.txt");
         Files.write(fichier, List.of(
@@ -70,7 +90,11 @@ public class ParserTest {
         assertTrue(ex.getMessage().contains("définie plusieurs fois"));
     }
 
+    /**
+     * Test avec maison non connectée.
+     */
     @Test
+    @DisplayName("Maison non connectée")
     public void testMaisonNonConnectee() throws IOException {
         Path fichier = tempDir.resolve("non_connectee.txt");
         Files.write(fichier, List.of(
@@ -85,7 +109,11 @@ public class ParserTest {
         assertTrue(ex.getMessage().contains("Toutes les maisons n'ont pas été connectées"));
     }
 
+    /**
+     * Test avec consommation invalide.
+     */
     @Test
+    @DisplayName("Consommation invalide")
     public void testConsommationInvalide() throws IOException {
         Path fichier = tempDir.resolve("conso_bad.txt");
         Files.write(fichier, List.of(

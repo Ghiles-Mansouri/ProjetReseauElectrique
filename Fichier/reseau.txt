@@ -20,5 +20,5 @@ connexion(gen4,maison4).
 connexion(gen2,maison5). 
 connexion(gen3,maison6).
 connexion(gen4,maison7). 
-connexion(gen2,maison8). 
+connexion(gen2,maison8).
 connexion(gen3,maison9).

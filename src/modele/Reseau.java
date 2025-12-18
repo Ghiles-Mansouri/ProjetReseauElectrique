@@ -238,7 +238,7 @@ import java.util.Map;
     @Override
     public String toString(){
         StringBuilder sb=new StringBuilder();
-        sb.append("\n                  RÉSEAU ÉLECTRIQUE \n\n");
+        sb.append("\n                 RÉSEAU ÉLECTRIQUE \n\n");
 
 
         sb.append("GÉNÉRATEURS:\n");
@@ -261,6 +261,7 @@ import java.util.Map;
                     for(Maison m:lm) sb.append("   - ").append(m.getNom())
                                              .append(" (").append(m.getConsommation()).append(")\n");
                 }
+                sb.append("\n");
             }
         }
 

@@ -3,7 +3,9 @@ package io;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.io.TempDir;
+
 import modele.Reseau;
 import modele.Maison;
 import modele.Generateur;
@@ -14,6 +16,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+/**
+ * Tests unitaires de la classe Sauvegarde
+ * */
 public class SauvegarderTest {
 
     private Reseau reseau;
@@ -21,12 +26,19 @@ public class SauvegarderTest {
     @TempDir
     Path tempDir;
 
+    /**
+     * Initialisation avant chaque test.
+     */
     @BeforeEach
     public void setUp() {
         reseau = new Reseau();
     }
 
+    /**
+     * Test de sauvegarde valide.
+     */
     @Test
+    @DisplayName("Sauvegarde valide")
     public void testSauvegardeValide() throws IOException {
         // Préparation des données
         Generateur g = new Generateur("G1", 100);
@@ -52,7 +64,11 @@ public class SauvegarderTest {
         );
     }
 
+    /**
+     * Test de validation avec nom invalide (générateur).
+     */
     @Test
+    @DisplayName("Validation nom invalide générateur")
     public void testValidationNomInvalideGenerateur() {
         reseau.ajouterGenerateur(new Generateur("G_1", 100)); // "_" n'est pas alphanumérique
         
@@ -65,7 +81,11 @@ public class SauvegarderTest {
         assertTrue(ex.getMessage().contains("alphanumérique"));
     }
 
+    /**
+     * Test de validation avec nom vide.
+     */
     @Test
+    @DisplayName("Validation nom vide")
     public void testValidationNomVide() {
         reseau.ajouterMaison(new Maison("", TypeConsommation.BASSE));
         
@@ -76,7 +96,11 @@ public class SauvegarderTest {
         });
     }
 
+    /**
+     * Test de validation alphanumérique complète.
+     */
     @Test
+    @DisplayName("Validation alphanumérique complète")
     public void testAlphanumeriqueComplet() {
         // Teste avec un nom valide mais complexe
         reseau.ajouterGenerateur(new Generateur("Gen123XYZ", 500));

@@ -86,7 +86,7 @@ public class Sauvegarder {
             }
 
             writer.flush();
-            System.out.println("Réseau sauvegardé avec succès dans : " + cheminFichier);
+            System.out.println("Réseau sauvegardé avec succès dans : " + cheminFichier+"\n");
 
         } // Le writer est automatiquement fermé ici
     }

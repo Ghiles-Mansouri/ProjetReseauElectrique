@@ -94,7 +94,7 @@ public class Parser {
         // VÉRIFICATION FINALE DES CONTRAINTES DE LA PARTIE 1
         if (!verifierContraintesPartie1(reseau)) {
             // Lève une erreur si des maisons n'ont pas été connectées
-            throw new IllegalArgumentException("Contrainte Partie 1 non respectée : Toutes les maisons n'ont pas été connectées à un unique générateur.");
+            throw new IllegalArgumentException("Toutes les maisons n'ont pas été connectées à un unique générateur.");
         }
 
         return reseau;

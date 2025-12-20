@@ -5,27 +5,35 @@
 -------------------------
 °Présentation du projet :
 ------------------------- 
-Ceci est une application Java qui simule et optimise la distribution d'électricité au sein d'un réseau local. 
+Ceci est une application Java qui simule et optimise la distribution d'électricité au sein d'un réseau local.
 Pour ce faire, le programme gère des générateurs, des maisons et les connexions entre ces deux entités, afin de proposer une solution de répartition optimale et efficace.
 
 -------------------------
 °Architecture du projet :
 -------------------------
-Le code est orgnanisé en quatre packages dinstincts : 
+Le code est orgnanisé en quatre packages distincts : 
 1) modele : Contient les classes métiers (Maison, Generateur, Reseau)
-2) io : Gère les entrées sorties.
-3) algorithme : Algorithme implémenter pour trouver l'instance optimale du réseau
+2) io : Gère les entrées-sorties.
+3) algorithme : Algorithme implémenté pour trouver l'instance optimale du réseau
 4) application : Gère la logique et l'interface textuelle utilisateur
 
 
 -----------------------
 °Scénario d'execution :
 ----------------------- 
--L'utilisateur a le choix de spécifier au programme un fichier contenant une instance du réseau (à condition de respecter les contraintes syntaxiques) ainsi qu'une sévérité de pénalisation dans la ligne de commande. 
+-L'utilisateur a le choix de spécifier au programme un fichier contenant une instance du réseau (à condition de respecter les contraintes syntaxiques) ainsi qu'une sévérité de pénalisation dans la ligne de commande.
 -Dans ce cas, il sera dirigé directement vers le menu de la résolution automatique.
--Dans le cas où l'utilisateur spécifie un seul argument ou plus de deux arguments (>2), le programme retourne une erreur et bascule en mode manuel.
--Si l'utilisateur ne spécifie aucun argument, il sera dirigé directement vers le Menu 1 (construction manuelle du réseau). Lorsque l'utilisateur a fini de construire son réseau et a respecté les contraintes posées (au moins un générateur, une maison, et chaque maison connectée à un seul générateur), il sera ensuite dirigé vers le menu de la résolution automatique.
+-Dans le cas où l'utilisateur spécifie un seul argument ou plus de deux arguments (>2), le programme retourne une erreur.
+-Si l'utilisateur ne spécifie aucun argument, il sera dirigé directement vers le Menu 1 (construction manuelle du réseau).
+-Lorsque l'utilisateur a fini de construire son réseau et a respecté les contraintes posées (au moins un générateur, une maison, et chaque maison connectée à un seul générateur ), il sera ensuite dirigé vers le menu de la résolution automatique.
 -Sinon, le Menu 1 réapparaîtra jusqu'à ce que le réseau soit corrigé et complet.
+
+
+---------------------
+°Classe d'exécution :
+---------------------
+La méthode main qui permet d'exécuter le programme se trouve dans la classe Main qui, elle, se trouve dans le package application.
+application.Main
 
 
 --------------
@@ -39,6 +47,7 @@ javac application/*.java io/*.java modele/*.java algorithme/*.java
 ------------------------------------- 
 java application.Main
 
+
 -------------------------------------
 °Exemple d'execution avec arguments :
 -------------------------------------
@@ -48,9 +57,13 @@ java application.Main instance.txt -> erreur
 java application.Main 10.0 -> erreur
 
 
-------------------------------------------
-°Explication de l'algorithme implémenter :
-------------------------------------------
+--------------------------------
+°Fonctionnalitées implémentées :
+--------------------------------
+
+°Explication de l'algorithme implémenté :
+-----------------------------------------
+
 Notre algorithme est une amélioration de l'algorithme naïf proposé dans le document du projet. L'algorithme proposé initialement est la version la plus pure du Hill Climbing, basée sur la recherche locale aléatoire. Il essaie de trouver la meilleure solution avec des modifications au hasard.
 La problématique principale de cet algorithme "naïf" est le fait de rester bloqué dans des optima locaux (solutions sous-optimales).
 Pour pallier cela, nous avons amélioré l'algorithme afin qu'il puisse relancer la recherche à chaque fois qu'il se bloque dans une "fausse" bonne solution.
@@ -73,14 +86,49 @@ Ces valeurs peuvent être ajustées dans le code pour des réseaux plus complexes :
 •	NB_REDEMARRAGES = 10 : Équilibre entre qualité de la solution et temps d'exécution.
 
 
---------------------------------
-°Fonctionnalitées implémentées :
---------------------------------
-Toutes les fonctionnalitées décrites dans le document sont bien implémenter dans notre projet, et elles sont toutes fonctionnelles, avec une petite nuance à clarifier concernant l'interface utilisateur (Scanner) :
-Il est possible que, lors de l'utilisation des menus, certains affichages d'erreurs apparaissent de manière légèrement désordonnée.
+°Les entrées-sorties :
+----------------------
+I)Lecture:
+Toutes les contraintes attachées aux entrées-sorties sont très bien implémentées et répondent exactement à ce que le projet demande, de sorte qu'on puisse lire un fichier qui contient une instance d'un réseau.
+   -Vérifier le respect de l'ordre : générateur, maison puis connexion
+   -Les noms des générateurs et des maisons doivent être alphanumériques
+   -Pour les maisons et les générateurs, on doit d'abord commencer par le nom puis la capacité ou la consommation
+   -Pour la connexion, on doit absolument commencer par le mot-clé « connexion » , ensuite l'ordre est libre pour le générateur et la maison
+   -Surtout insister sur le fait que chaque ligne du fichier finit par un point
+   -Vérifier qu'on n'a pas d'autres éléments que generateur, maison et connexion
+   -Avoir le bon nombre de paramètres pour chaque élément
+   -Les arguments passés en paramètre de connexion doivent avoir été définis
+ 
+II) Écriture : 
+Lorsque l'utilisateur choisit le choix 2 du menu 2, le programme lui demande le chemin vers le fichier de sauvegarde.
+   -En précisant le chemin vers le fichier, même si le fichier n'existe pas, il sera créé automatiquement exactement à la place spécifiée.
+   -Avec le respect, bien entendu, de toutes les contraintes imposées lors de la lecture.
+   
+   
+°Les exceptions :
+-----------------
+
+Le programme est totalement couvert par les exceptions, en essayant au maximum d'utiliser l'exception la plus adaptée pour assurer une bonne robustesse du code.
+
+
+°Tests unitaires :
+------------------
+
+Le programme est entièrement couvert par les tests unitaires.
+   -Un source folder (test) au même niveau que le main contient les mêmes packages en cohérence avec le main.
+   -Chaque classe du main a sa classe vis-à-vis dans le dossier test nommée (NomDeLaClasseTest) qui teste toutes les fonctionnalités de la classe.
+    
+    
+{Avec une petite nuance à clarifier concernant l'interface utilisateur (Scanner) : Il est possible que, lors de l'utilisation des menus, certains affichages de messages d'erreurs apparaissent de manière légèrement désordonnée.
 Ce comportement est lié à la gestion du tampon (buffer) de la classe Scanner en Java, notamment lors du mélange entre la lecture de nombres et de texte.
 
 On a fait le choix de conserver cette structure pour privilégier la fluidité de la navigation.
 Bien qu'une solution utilisant scanner.nextLine() permettrait de stabiliser l'affichage, elle forcerait l'utilisateur à appuyer sur "Entrée" à chaque étape pour valider les messages de transition.
-On a estimé qu'un clic supplémentaire à chaque action serait plus gênant pour l'utilisateur qu'un léger décalage visuel occasionnel.
+On a estimé qu'un clic supplémentaire à chaque action serait plus gênant pour l'utilisateur qu'un léger décalage visuel occasionnel.}
 
+
+-------------
+°Conclusion :
+-------------
+
+Toutes les fonctionnalités demandées dans le sujet ont été implémentées et sont fonctionnelles. Aucun bug majeur n'a été identifié lors des tests.

@@ -107,7 +107,11 @@ public class Programme {
 
             switch(choix){
             case 1: 
-            	ajouterGenerateur(sc,t); 
+            	try {
+            	ajouterGenerateur(sc,t);
+            	}catch(IllegalArgumentException e) {
+            		System.err.println(e.getMessage());
+            	}
             	break;
             case 2: 
             	ajouterMaison(sc,t); 
@@ -253,19 +257,32 @@ public class Programme {
             System.err.println("Format de saisie incorrect. Format attendu: Nom Capacité");
             return;
         }
-        try{
-            int cap = Integer.parseInt(S[1]);
-            Generateur g = t.getGenerateurParNom(S[0]);
+        
+       
+        try {
+            String nom = S[0].trim();
+
+            // On vérifie le nom avant toute autre opération
+            if (!nom.matches("^[a-zA-Z0-9]+$")) {
+                throw new IllegalArgumentException("Erreur : Le nom '" + nom + "' doit être purement alphanumérique (lettres et chiffres uniquement).");
+            }
+        	 int cap = Integer.parseInt(S[1]);
+             if(cap < 0) {
+             	throw new IllegalArgumentException("La capacité ne peut pas être négative");
+             }
+            Generateur g = t.getGenerateurParNom(nom);
             if(g==null) {
-                t.ajouterGenerateur(new Generateur(S[0],cap));
-                System.out.println("Générateur " + S[0] + " ajouté.");
+                t.ajouterGenerateur(new Generateur(nom,cap));
+                System.out.println("Générateur " + nom + " ajouté.");
             }
             else {
                 g.setCapaciteMax(cap);
-                System.out.println("Générateur " + S[0] + " mis à jour.");
+                System.out.println("Générateur " + nom + " mis à jour.");
             }
         }catch(NumberFormatException e){ 
         	System.err.println("Capacite invalide.");
+        }catch(IllegalArgumentException e) {
+        	System.err.println(e.getMessage());
         }
     }
 
@@ -281,19 +298,25 @@ public class Programme {
             System.err.println("Format de saisie incorrect.");
             return;
         }
-        try{
+        try {
+            String nom = S[0].trim();
+
+            // On vérifie le nom avant toute autre opération
+            if (!nom.matches("^[a-zA-Z0-9]+$")) {
+                throw new IllegalArgumentException("Erreur : Le nom '" + nom + "' doit être purement alphanumérique (lettres et chiffres uniquement).");
+            }
             TypeConsommation c = TypeConsommation.valueOf(S[1].toUpperCase());
-            Maison m = t.getMaisonParNom(S[0]);
+            Maison m = t.getMaisonParNom(nom);
             if(m==null) {
                 t.ajouterMaison(new Maison(S[0],c));
-                System.out.println("Maison " + S[0] + " ajoutée.");
+                System.out.println("Maison " + nom + " ajoutée.");
             }
             else {
             	m.setConsommation(c);
             	System.out.println("La maison existe déjà, et sa consommation est mise à jour à "+ c);
             }
         }catch(IllegalArgumentException e){ 
-        	System.err.println("Type de consommation invalide. Attendu : BASSE, NORMAL ou FORTE.");
+        	System.err.println(e.getMessage());
         	}
     }
 
@@ -304,41 +327,44 @@ public class Programme {
      */
     private void ajouterConnexion(Scanner sc, Reseau t){
         System.out.print("Entrer les deux entités à connecter : ");
-        String[] S = sc.nextLine().split(" ");
+        String input = sc.nextLine();
+        String[] S = input.split(" ");
 
-        if (S.length != 2) {
-            System.err.println("Erreur dans la saisie des noms.");
-            return;
-        }
-
-        String nom1 = S[0].trim();
-        String nom2 = S[1].trim();
-        
-        Generateur g = t.getGenerateurParNom(nom1);
-        Maison m = t.getMaisonParNom(nom2);
-
-        // Si nom1 est Générateur et nom2 est Maison
-        if (g != null && m != null) {
-            //Donc l'utilisateur a commencé par le generateur ensuite la maison
-        } 
-        // Si nom1 est Maison et nom2 est Générateur (ordre inversé)
-        else {
-            g = t.getGenerateurParNom(nom2); 
-            m = t.getMaisonParNom(nom1);
-            
-            if (g == null || m == null) {
-                System.err.println("Erreur: Une des deux entités n'est pas reconnue ou les entités n'existent pas.");
-                return;
+        try {
+            if (S.length != 2) {
+                throw new IllegalArgumentException("Erreur : Format de saisie incorrect. Deux noms requis.");
             }
-        }
 
-        if (t.estConnectee(m)){
-            System.err.println("Maison " + m.getNom() + " est déjà connectée au générateur : " + t.getGenerateurDeMaison(m).getNom());
-            return;
-        }
+            String nom1 = S[0].trim();
+            String nom2 = S[1].trim();
+            
+            Generateur g = t.getGenerateurParNom(nom1);
+            Maison m = t.getMaisonParNom(nom2);
 
-        t.ajouterConnexion(m,g);
-        System.out.println("Connexion ajoutée : " + m.getNom() + " -> " + g.getNom());
+            // Si nom1 est Générateur et nom2 est Maison
+            if (g != null && m != null) {
+                //Donc l'utilisateur a commencé par le generateur ensuite la maison
+            } 
+            // Si nom1 est Maison et nom2 est Générateur (ordre inversé)
+            else {
+                g = t.getGenerateurParNom(nom2); 
+                m = t.getMaisonParNom(nom1);
+                
+                if (g == null || m == null) {
+                    throw new IllegalArgumentException("Erreur : Une des deux entités n'est pas reconnue ou n'existe pas.");
+                }
+            }
+
+            if (t.estConnectee(m)){
+                throw new IllegalArgumentException("Erreur : La maison " + m.getNom() + " est déjà connectée au générateur : " + t.getGenerateurDeMaison(m).getNom());
+            }
+
+            t.ajouterConnexion(m,g);
+            System.out.println("Connexion ajoutée : " + m.getNom() + " -> " + g.getNom());
+
+        } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
+        }
     }
     
     /**
@@ -350,21 +376,26 @@ public class Programme {
         System.out.print("Entrer le nom de la maison à déconnecter : ");
         String nomMaison = sc.nextLine().trim();
 
-        Maison maison = t.getMaisonParNom(nomMaison);
+        try {
+            Maison maison = t.getMaisonParNom(nomMaison);
 
-        if (maison == null) {
-            System.err.println("Maison introuvable : " + nomMaison);
-            return;
+            if (maison == null) {
+                throw new IllegalArgumentException("Erreur : Maison introuvable : " + nomMaison);
+            }
+
+            if (!t.estConnectee(maison)) {
+                throw new IllegalArgumentException("Erreur : La maison " + nomMaison + " n'est pas connectée.");
+            }
+            
+
+            t.supprimerConnexion(maison);
+            System.out.println("Connexion supprimée pour la maison : " + maison.getNom());
+
+        } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
         }
-
-        if (!t.estConnectee(maison)) {
-            System.err.println("La maison " + nomMaison + " n'est pas connectée.");
-            return;
-        }
-
-        t.supprimerConnexion(maison);
-        System.out.println("Connexion supprimée pour la maison : " + maison.getNom());
     }
+
     /**
      * Modifie le générateur auquel une maison est connectée.
      * Nécessite que la maison soit déjà connectée.
@@ -375,37 +406,39 @@ public class Programme {
         System.out.print("Entrer le nom de la maison dont vous voulez modifier la connexion : ");
         String nomMaison = sc.nextLine().trim();
 
-        Maison maison = t.getMaisonParNom(nomMaison);
+        try {
+            Maison maison = t.getMaisonParNom(nomMaison);
 
-        if (maison == null) {
-            System.err.println("Maison introuvable : " + nomMaison);
-            return;
-        }
+            if (maison == null) {
+                throw new IllegalArgumentException("Erreur : Maison introuvable : " + nomMaison);
+            }
 
-        if (!t.estConnectee(maison)) {
-            System.err.println("La maison n'est pas connectée. Utilisez le menu 'Ajouter connexion' (3).");
-            return;
+            if (!t.estConnectee(maison)) {
+                throw new IllegalArgumentException("Erreur : La maison n'est pas connectée. Utilisez le menu 'Ajouter connexion' (3).");
+            }
+            
+            // La maison est connectée, on demande le nouveau générateur.
+            Generateur ancienGen = t.getGenerateurDeMaison(maison);
+            System.out.println("Maison actuellement connectée à : " + ancienGen.getNom());
+            
+            System.out.print("Entrer le nom du nouveau générateur : ");
+            String nomNouveauGen = sc.nextLine().trim();
+            
+            Generateur nouveauGen = t.getGenerateurParNom(nomNouveauGen);
+            
+            if (nouveauGen == null) {
+                throw new IllegalArgumentException("Erreur : Générateur introuvable : " + nomNouveauGen);
+            }
+            
+            //Supprimer l'ancienne connexion 
+            t.supprimerConnexion(maison); 
+            
+            //Ajouter la nouvelle
+            t.ajouterConnexion(maison, nouveauGen);
+            System.out.println("Connexion modifiée : " + maison.getNom() + " -> " + nouveauGen.getNom());
+
+        } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
         }
-        
-        // La maison est connectée, on demande le nouveau générateur.
-        Generateur ancienGen = t.getGenerateurDeMaison(maison);
-        System.out.println("Maison actuellement connectée à : " + ancienGen.getNom());
-        
-        System.out.print("Entrer le nom du nouveau générateur : ");
-        String nomNouveauGen = sc.nextLine().trim();
-        
-        Generateur nouveauGen = t.getGenerateurParNom(nomNouveauGen);
-        
-        if (nouveauGen == null) {
-            System.err.println("Générateur introuvable : " + nomNouveauGen);
-            return;
-        }
-        
-        //Supprimer l'ancienne connexion
-        t.supprimerConnexion(maison); 
-        
-        //Ajouter la nouvelle
-        t.ajouterConnexion(maison, nouveauGen);
-        System.out.println("Connexion modifiée : " + maison.getNom() + " -> " + nouveauGen.getNom());
     }
 }

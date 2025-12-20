@@ -1,12 +1,16 @@
-°Membres de groupe : 
-  -MANSOURI Ghiles
-  -KAGHOUCHE Mohamed Adib
-
-°Présentation du projet : 
+                                          |°Membres de groupe :    |
+                                          | -MANSOURI Ghiles       | 
+                                          | -KAGHOUCHE Mohamed Adib|
+                                          |________________________|  
+-------------------------
+°Présentation du projet :
+------------------------- 
 Ceci est une application Java qui simule et optimise la distribution d'électricité au sein d'un réseau local. 
 Pour ce faire, le programme gère des générateurs, des maisons et les connexions entre ces deux entités, afin de proposer une solution de répartition optimale et efficace.
 
+-------------------------
 °Architecture du projet :
+-------------------------
 Le code est orgnanisé en quatre packages dinstincts : 
 1) modele : Contient les classes métiers (Maison, Generateur, Reseau)
 2) io : Gère les entrées sorties.
@@ -14,7 +18,9 @@ Le code est orgnanisé en quatre packages dinstincts :
 4) application : Gère la logique et l'interface textuelle utilisateur
 
 
-°Scénario d'execution : 
+-----------------------
+°Scénario d'execution :
+----------------------- 
 -L'utilisateur a le choix de spécifier au programme un fichier contenant une instance du réseau (à condition de respecter les contraintes syntaxiques) ainsi qu'une sévérité de pénalisation dans la ligne de commande. 
 -Dans ce cas, il sera dirigé directement vers le menu de la résolution automatique.
 -Dans le cas où l'utilisateur spécifie un seul argument ou plus de deux arguments (>2), le programme retourne une erreur et bascule en mode manuel.
@@ -22,21 +28,29 @@ Le code est orgnanisé en quatre packages dinstincts :
 -Sinon, le Menu 1 réapparaîtra jusqu'à ce que le réseau soit corrigé et complet.
 
 
-°Compilation : 
+--------------
+°Compilation :
+-------------- 
 javac application/*.java io/*.java modele/*.java algorithme/*.java
 
 
-°Exemple d'execution sans arguments : 
+-------------------------------------
+°Exemple d'execution sans arguments :
+------------------------------------- 
 java application.Main
 
+-------------------------------------
 °Exemple d'execution avec arguments :
+-------------------------------------
 java application.Main instance.txt 10.0
 
 java application.Main instance.txt -> erreur
 java application.Main 10.0 -> erreur
 
 
+------------------------------------------
 °Explication de l'algorithme implémenter :
+------------------------------------------
 Notre algorithme est une amélioration de l'algorithme naïf proposé dans le document du projet. L'algorithme proposé initialement est la version la plus pure du Hill Climbing, basée sur la recherche locale aléatoire. Il essaie de trouver la meilleure solution avec des modifications au hasard.
 La problématique principale de cet algorithme "naïf" est le fait de rester bloqué dans des optima locaux (solutions sous-optimales).
 Pour pallier cela, nous avons amélioré l'algorithme afin qu'il puisse relancer la recherche à chaque fois qu'il se bloque dans une "fausse" bonne solution.
@@ -59,7 +73,10 @@ Ces valeurs peuvent être ajustées dans le code pour des réseaux plus complexes :
 •	NB_REDEMARRAGES = 10 : Équilibre entre qualité de la solution et temps d'exécution.
 
 
-°Note sur l'Interface Utilisateur (Scanner) :
+--------------------------------
+°Fonctionnalitées implémentées :
+--------------------------------
+Toutes les fonctionnalitées décrites dans le document sont bien implémenter dans notre projet, et elles sont toutes fonctionnelles, avec une petite nuance à clarifier concernant l'interface utilisateur (Scanner) :
 Il est possible que, lors de l'utilisation des menus, certains affichages d'erreurs apparaissent de manière légèrement désordonnée.
 Ce comportement est lié à la gestion du tampon (buffer) de la classe Scanner en Java, notamment lors du mélange entre la lecture de nombres et de texte.
 

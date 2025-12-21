@@ -1,5 +1,6 @@
 package application;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 import modele.Reseau;
@@ -8,6 +9,7 @@ import modele.Maison;
 import modele.TypeConsommation;
 import io.Parser;
 import io.Sauvegarder;
+import exception.*;
 
 
 /**
@@ -49,7 +51,9 @@ public class Programme {
 	            System.err.println("Erreur : La sévérité '" + args[1] + "' n'est pas un nombre valide.");
 	        } catch (IllegalArgumentException e) { 
 	            System.err.println("Erreur de validation du fichier : " + e.getMessage());
-	        } catch (IOException e) {
+	        }catch (FileNotFoundException e) {
+	        	System.err.println(e.getMessage());
+	        }catch (IOException e) {
 	            System.err.println("Erreur d'accès au fichier : " + e.getMessage());
 	        }
 	    } 
@@ -129,7 +133,7 @@ public class Programme {
 
                 // Vérification : l'algorithme doit opérer sur un réseau complet
                 if (!verifierReseauComplet(t)) {
-                    System.err.println("\nLe réseau n'est pas complet.");
+                    System.err.println("Le réseau n'est pas complet.");
                     
                     // IMPORTANT : On change 'choix' pour qu'il ne soit plus égal à 7.
                     // Ainsi, la condition du 'while' restera vraie et le Menu 1 s'affichera à nouveau.
@@ -203,9 +207,11 @@ public class Programme {
                         // Utilisation de la méthode de sauvegarde avec validation
                         Sauvegarder.sauvegarderReseauAvecValidation(fichier, t);
                     } catch(IllegalArgumentException e){
-                        System.err.println("Erreur de nom : " + e.getMessage());
+                        System.err.println("Erreur de nom : " + e.getMessage()+"\n");
+                    }catch (FileNotFoundException e) {
+                    	System.err.println(e.getMessage());
                     }catch (IOException e) {
-                    	System.out.print("Erreur d'écriture : "+ e.getMessage() );
+                    	System.out.print("Erreur d'écriture : "+ e.getMessage()+"\n" );
                     }
                     break;
                     
@@ -253,22 +259,20 @@ public class Programme {
     private void ajouterGenerateur(Scanner sc, Reseau t){
         System.out.print("Entrer le nom et la capacite maximale du generateur : ");
         String[] S = sc.nextLine().split(" ");
-        if(S.length!=2) {
-            System.err.println("Format de saisie incorrect. Format attendu: Nom Capacité");
-            return;
-        }
-        
        
         try {
+        	if (S.length != 2) {
+                throw new IllegalArgumentException("Erreur : Format de saisie incorrect. Deux noms requis.");
+            }
             String nom = S[0].trim();
 
             // On vérifie le nom avant toute autre opération
             if (!nom.matches("^[a-zA-Z0-9]+$")) {
-                throw new IllegalArgumentException("Erreur : Le nom '" + nom + "' doit être purement alphanumérique (lettres et chiffres uniquement).");
+                throw new AlphanumeriqueException("Erreur : Le nom '" + nom + "' doit être purement alphanumérique (lettres et chiffres uniquement).");
             }
         	 int cap = Integer.parseInt(S[1]);
              if(cap < 0) {
-             	throw new IllegalArgumentException("La capacité ne peut pas être négative");
+             	throw new CapaciteInvalideException("La capacité ne peut pas être négative");
              }
             Generateur g = t.getGenerateurParNom(nom);
             if(g==null) {
@@ -279,8 +283,12 @@ public class Programme {
                 g.setCapaciteMax(cap);
                 System.out.println("Générateur " + nom + " mis à jour.");
             }
-        }catch(NumberFormatException e){ 
-        	System.err.println("Capacite invalide.");
+        }catch(AlphanumeriqueException e) {
+        	System.err.println(e.getMessage());
+        }catch(CapaciteInvalideException e){ 
+        	System.err.println(e.getMessage());
+        }catch(NumberFormatException e) {
+        	System.err.println("Erreur : la capacité doit être un entier.");//on ne peut pas faire (e.getMessage()), on doit personnalisé le message pour eviter l'affichage tecnique (For input string ...)
         }catch(IllegalArgumentException e) {
         	System.err.println(e.getMessage());
         }
@@ -294,18 +302,25 @@ public class Programme {
     private void ajouterMaison(Scanner sc, Reseau t){
         System.out.print("Entrer le nom et la consommation de la maison : ");
         String[] S = sc.nextLine().split(" ");
-        if(S.length!=2) {
-            System.err.println("Format de saisie incorrect.");
-            return;
-        }
+        
         try {
+        	if (S.length != 2) {
+                throw new IllegalArgumentException("Erreur : Format de saisie incorrect. Deux noms requis.");
+            }
+        	
             String nom = S[0].trim();
 
             // On vérifie le nom avant toute autre opération
             if (!nom.matches("^[a-zA-Z0-9]+$")) {
-                throw new IllegalArgumentException("Erreur : Le nom '" + nom + "' doit être purement alphanumérique (lettres et chiffres uniquement).");
+                throw new AlphanumeriqueException("Erreur : Le nom '" + nom + "' doit être purement alphanumérique (lettres et chiffres uniquement).");
             }
-            TypeConsommation c = TypeConsommation.valueOf(S[1].toUpperCase());
+            TypeConsommation c;
+            try {
+                c = TypeConsommation.valueOf(S[1].toUpperCase());
+            } catch (IllegalArgumentException e) {
+            	// Si l'utilisateur tape n'importe quoi, on lance notre exception qui remplace l'IllegalArgumentException lancée par valueOf()
+                throw new ConsommationInvalideException("Erreur : Type de consommation '" + S[1] + "' inconnu. (Attendu : BASSE, NORMAL, FORTE)");
+            }
             Maison m = t.getMaisonParNom(nom);
             if(m==null) {
                 t.ajouterMaison(new Maison(S[0],c));
@@ -315,9 +330,13 @@ public class Programme {
             	m.setConsommation(c);
             	System.out.println("La maison existe déjà, et sa consommation est mise à jour à "+ c);
             }
-        }catch(IllegalArgumentException e){ 
+        }catch(AlphanumeriqueException e){ 
         	System.err.println(e.getMessage());
-        	}
+        }catch (ConsommationInvalideException e) {
+        	System.err.println(e.getMessage());
+        }catch(IllegalArgumentException e) {
+        	System.err.println(e.getMessage());
+        }
     }
 
     /**
@@ -334,7 +353,7 @@ public class Programme {
             if (S.length != 2) {
                 throw new IllegalArgumentException("Erreur : Format de saisie incorrect. Deux noms requis.");
             }
-
+ 
             String nom1 = S[0].trim();
             String nom2 = S[1].trim();
             

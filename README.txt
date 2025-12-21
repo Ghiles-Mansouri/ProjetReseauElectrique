@@ -11,11 +11,12 @@ Pour ce faire, le programme gère des générateurs, des maisons et les connexions 
 -------------------------
 °Architecture du projet :
 -------------------------
-Le code est orgnanisé en quatre packages distincts : 
+Le code est orgnanisé en 5 packages distincts : 
 1) modele : Contient les classes métiers (Maison, Generateur, Reseau)
 2) io : Gère les entrées-sorties.
 3) algorithme : Algorithme implémenté pour trouver l'instance optimale du réseau
 4) application : Gère la logique et l'interface textuelle utilisateur
+5) exception : Création de 3 exceptions personnalisées pour plus de robustesse dans le projet
 
 
 -----------------------
@@ -39,22 +40,22 @@ application.Main
 --------------
 °Compilation :
 -------------- 
-javac application/*.java io/*.java modele/*.java algorithme/*.java
+javac -d bin -sourcepath src src/application/Main.java
 
 
 -------------------------------------
 °Exemple d'execution sans arguments :
 ------------------------------------- 
-java application.Main
+java -cp bin application.Main
 
 
 -------------------------------------
 °Exemple d'execution avec arguments :
 -------------------------------------
-java application.Main instance.txt 10.0
+java -cp bin application.Main instance.txt 10.0
 
-java application.Main instance.txt -> erreur
-java application.Main 10.0 -> erreur
+java -cp bin application.Main instance.txt -> erreur
+java -cp bin application.Main 10.0 -> erreur
 
 
 --------------------------------
@@ -108,7 +109,11 @@ Lorsque l'utilisateur choisit le choix 2 du menu 2, le programme lui demande le 
 °Les exceptions :
 -----------------
 
-Le programme est totalement couvert par les exceptions, en essayant au maximum d'utiliser l'exception la plus adaptée pour assurer une bonne robustesse du code.
+Le programme est totalement couvert par les exceptions. On a notamment créé nos propres exceptions :
+AlphanumeriqueException : gère les problèmes liés aux noms des objets (Générateur et Maison), de sorte qu'elle n'accepte que les noms alphanumériques.
+CapaciteInvalideException : liée à la capacité du générateur, elle est levée quand une capacité négative est rentrée.
+ConsommationInvalideException : liée à la consommation de la maison, elle est levée si une consommation hors des attributs de l'énumération est rentrée.
+On veille à ce qu'on utilise au maximum l'exception la plus adaptée pour le problème en question.
 
 
 °Tests unitaires :

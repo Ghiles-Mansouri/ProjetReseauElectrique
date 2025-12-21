@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import exception.*;
 
 /**
  * Tests unitaires de la classe Parser
@@ -80,6 +81,7 @@ public class ParserTest {
     public void testDoublonMaison() throws IOException {
         Path fichier = tempDir.resolve("doublon.txt");
         Files.write(fichier, List.of(
+        	"generateur(G1, 100).",
             "maison(M1, NORMAL).",
             "maison(M1, BASSE)."
         ));
@@ -106,7 +108,7 @@ public class ParserTest {
         Exception ex = assertThrows(IllegalArgumentException.class, () -> {
             Parser.chargerReseau(fichier.toString());
         });
-        assertTrue(ex.getMessage().contains("Toutes les maisons n'ont pas été connectées"));
+        assertTrue(ex.getMessage().contains("Le réseau n'est pas complet"));
     }
 
     /**
@@ -117,9 +119,33 @@ public class ParserTest {
     public void testConsommationInvalide() throws IOException {
         Path fichier = tempDir.resolve("conso_bad.txt");
         Files.write(fichier, List.of(
-            "maison(M1, SUPER_FORTE)." // Type n'existe pas dans l'Enum
+            "generateur(G1, 100).", // OBLIGATOIRE : pour passer la phase générateur
+            "maison(M1, SUPER_FORTE)."
         ));
 
-        assertThrows(IllegalArgumentException.class, () -> Parser.chargerReseau(fichier.toString()));
+        Exception ex = assertThrows(IllegalArgumentException.class, () -> {
+            Parser.chargerReseau(fichier.toString());
+        });
+
+        // Vérification de la cause (ton exception personnalisée)
+        assertTrue(ex.getCause() instanceof ConsommationInvalideException);
+        assertTrue(ex.getMessage().contains("SUPER_FORTE"));
+    }
+    
+    /**
+     * Test la capacité négative
+     * */
+    @Test
+    @DisplayName("Capacité négative")
+    public void testCapaciteNegative() throws IOException {
+        Path fichier = tempDir.resolve("capa_neg.txt");
+        Files.write(fichier, List.of("generateur(G1, -50)."));
+
+        Exception ex = assertThrows(IllegalArgumentException.class, () -> {
+            Parser.chargerReseau(fichier.toString());
+        });
+
+        // Vérification de la cause
+        assertTrue(ex.getCause() instanceof CapaciteInvalideException);
     }
 }

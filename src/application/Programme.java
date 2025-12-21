@@ -17,6 +17,9 @@ import exception.*;
  * Elle gère l'interface en ligne de commande, les menus et le déroulement des deux parties du projet (mode manuel et optimisation).
  */
 public class Programme {
+	
+	// Les exceptions du type RuntimeException ne demandent pas forcément un "throws" dans la signature (on peut s'en dispenser)
+	
 	/**
 	* Point d'entrée principal du programme.
 	* Gère l'initialisation et les arguments.
@@ -58,13 +61,14 @@ public class Programme {
 	        }
 	    } 
 	    
-	    // CAS 2 : MODE MANUEL (0 argument ou erreur dans le cas précédent)
+	    // CAS 2 : MODE MANUEL (0 argument ou erreur)
 	    else if (args.length == 0) {
 	    	 System.out.println("Lancement du mode manuel (Sévérité par défaut : 10.0).");
 		     reseau.setSeveritePenalisation(10.0);
 		     menuPartie1(sc, reseau);
 	    }
-	 // Si l'utilisateur donne 1 argument ou plus de 2, on affiche une erreur
+	    
+	    // Si l'utilisateur donne 1 argument ou plus de 2, on affiche une erreur
 	    else {
 	    	System.err.println("Note : Pour charger un fichier, passez 2 arguments (Fichier + Sévérité).");
 	    }
@@ -110,12 +114,8 @@ public class Programme {
             }
 
             switch(choix){
-            case 1: 
-            	try {
+            case 1:
             	ajouterGenerateur(sc,t);
-            	}catch(IllegalArgumentException e) {
-            		System.err.println(e.getMessage());
-            	}
             	break;
             case 2: 
             	ajouterMaison(sc,t); 
@@ -130,7 +130,6 @@ public class Programme {
             	supprimerConnexion(sc,t);
             	break;
             case 6: 
-
                 // Vérification : l'algorithme doit opérer sur un réseau complet
                 if (!verifierReseauComplet(t)) {
                     System.err.println("Le réseau n'est pas complet.");
@@ -162,8 +161,8 @@ public class Programme {
     /**
      * Gère l'interface utilisateur pour le mode Optimisation (Menu 2).
      * Permet d'appliquer l'algorithme, de sauvegarder ou de quitter le programme.
-     * @param sc Scanner pour la saisie utilisateur.
-     * @param t Le réseau actuel.
+     * @param sc (scanner pour la saisie utilisateur).
+     * @param t (le réseau actuel).
      */
     private void menuPartie2(Scanner sc, Reseau t){
 
@@ -187,7 +186,6 @@ public class Programme {
                case 1:
                    System.out.println("\nRÉSOLUTION AUTOMATIQUE \n");
             	   double debut = System.currentTimeMillis();
-                   // Appel à la classe AlgoOptimisation
                    t = algorithme.AlgoOptimisation.optimiser(t); 
                    double fin = System.currentTimeMillis();
                    System.out.println("Le temps d'execution est : " +(fin-debut)+" ms\n");
@@ -229,7 +227,7 @@ public class Programme {
     /**
      * Vérifie si le réseau contient les éléments minimaux et si toutes les maisons sont connectées.
      * Un réseau valide doit avoir au moins un générateur, une maison, et aucune maison isolée.
-     * @param t Le réseau à vérifier.
+     * @param t (le réseau à vérifier).
      * @return true si le réseau est complet et prêt, false sinon.
      */
     private boolean verifierReseauComplet(Reseau t) {
@@ -257,6 +255,7 @@ public class Programme {
      * @param t Le réseau.
      */
     private void ajouterGenerateur(Scanner sc, Reseau t){
+    	
         System.out.print("Entrer le nom et la capacite maximale du generateur : ");
         String[] S = sc.nextLine().split(" ");
        
@@ -271,8 +270,8 @@ public class Programme {
                 throw new AlphanumeriqueException("Erreur : Le nom '" + nom + "' doit être purement alphanumérique (lettres et chiffres uniquement).");
             }
         	 int cap = Integer.parseInt(S[1]);
-             if(cap < 0) {
-             	throw new CapaciteInvalideException("La capacité ne peut pas être négative");
+             if(cap <= 0) {
+             	throw new CapaciteInvalideException("La capacité ne peut pas être négative, ou égale à 0");
              }
             Generateur g = t.getGenerateurParNom(nom);
             if(g==null) {
@@ -288,7 +287,7 @@ public class Programme {
         }catch(CapaciteInvalideException e){ 
         	System.err.println(e.getMessage());
         }catch(NumberFormatException e) {
-        	System.err.println("Erreur : la capacité doit être un entier.");//on ne peut pas faire (e.getMessage()), on doit personnalisé le message pour eviter l'affichage tecnique (For input string ...)
+        	System.err.println("Erreur : la capacité doit être un entier.");// On ne peut pas utiliser e.getMessage() ici : il faut personnaliser le message pour éviter un affichage du genre ("For input string...").
         }catch(IllegalArgumentException e) {
         	System.err.println(e.getMessage());
         }
@@ -296,8 +295,8 @@ public class Programme {
 
     /**
      * Ajoute une maison ou met à jour sa consommation en mode manuel.
-     * @param sc Scanner pour la saisie.
-     * @param t Le réseau.
+     * @param sc (scanner pour la saisie).
+     * @param t (le réseau).
      */
     private void ajouterMaison(Scanner sc, Reseau t){
         System.out.print("Entrer le nom et la consommation de la maison : ");
@@ -323,7 +322,7 @@ public class Programme {
             }
             Maison m = t.getMaisonParNom(nom);
             if(m==null) {
-                t.ajouterMaison(new Maison(S[0],c));
+                t.ajouterMaison(new Maison(nom,c));
                 System.out.println("Maison " + nom + " ajoutée.");
             }
             else {
@@ -341,8 +340,8 @@ public class Programme {
 
     /**
      * Ajoute une connexion entre une maison et un générateur (ordre libre).
-     * @param sc Scanner pour la saisie.
-     * @param t Le réseau.
+     * @param sc (scanner pour la saisie).
+     * @param t (le réseau).
      */
     private void ajouterConnexion(Scanner sc, Reseau t){
         System.out.print("Entrer les deux entités à connecter : ");

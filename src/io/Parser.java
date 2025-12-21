@@ -133,8 +133,8 @@ public class Parser {
             // On relance une NumberFormatException mais avec notre message clair, pour éviter le "Ligne X : For input string", levé par chargerReseau  
             throw new NumberFormatException("La capacité du générateur '" + nom + "' doit être un nombre entier.");
         }
-            if (capacite < 0) {
-                throw new CapaciteInvalideException("La capacité du générateur '" + nom + "' ne peut pas être négative.");
+            if (capacite <= 0) {
+                throw new CapaciteInvalideException("La capacité du générateur '" + nom + "' ne peut pas être négative, ou égale à 0.");
             }
         
 

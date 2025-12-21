@@ -8,8 +8,7 @@ import java.util.Random;
 
 /**
  * Implémentation de l'algorithme d'optimisation Hill Climbing avec Redémarrages Aléatoires.
- * Cette technique permet d'échapper aux optima locaux et d'augmenter les chances de trouver 
- * l'optimum global (souvent Coût 0 dans les cas simples).
+ * Cette technique permet d'échapper aux optima locaux et d'augmenter les chances de trouver l'optimum global.
  */
 public class AlgoOptimisation {
     
@@ -17,7 +16,7 @@ public class AlgoOptimisation {
     private static final int NB_REDEMARRAGES = 10; 
 
     /**
-     * Tente de trouver la MEILLEURE solution locale en effectuant plusieurs redémarrages (Random Restarts).
+     * Tente de trouver la meilleure solution locale en effectuant plusieurs redémarrages (Random Restarts).
      * @param S Le réseau initial (utilisé comme base pour les copies).
      * @return Le réseau ayant le coût le plus faible après tous les redémarrages.
      */
@@ -37,8 +36,7 @@ public class AlgoOptimisation {
             
             double coutActuel = reseauCourant.cout();
             int cyclesSansAmelioration = 0;
-            
-            //CŒUR DU HILL CLIMBING
+          
             while (cyclesSansAmelioration < MAX_CYCLES_SANS_AMELIORATION) {
                 
                 double meilleurCoutCycle = coutActuel;
@@ -81,7 +79,6 @@ public class AlgoOptimisation {
             if (coutActuel < meilleurCoutGlobal) {
                 meilleurCoutGlobal = coutActuel;
                 meilleurReseauGlobal = reseauCourant; 
-                // Suppression de tout affichage intermédiaire
             }
         } 
 
@@ -93,7 +90,7 @@ public class AlgoOptimisation {
 
     
     /**
-     * Crée une COPIE PROFONDE du réseau S, sans ses connexions, en vue d'une nouvelle tentative.
+     * Crée une copie profonde du réseau S, sans ses connexions, en vue d'une nouvelle tentative.
      */
     private static Reseau copierReseau(Reseau S) {
          Reseau nouveauReseau = new Reseau();

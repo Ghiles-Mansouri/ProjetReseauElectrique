@@ -10,7 +10,7 @@ import modele.Generateur;
 import modele.TypeConsommation;
 
 /**
- * Tests unitaires de la classe Parser
+ * Tests unitaires de la classe AlgoOptimisation
  * */
 public class AlgoOptimisationTest {
 
@@ -85,7 +85,6 @@ public class AlgoOptimisationTest {
     @DisplayName("Test avec réseau vide")
     public void testReseauVide() {
         // On n'ajoute rien au réseau
-        // L'algorithme doit gérer le cas sans crash (grâce à tes vérifications if isEmpty)
         assertDoesNotThrow(() -> {
             AlgoOptimisation.optimiser(reseau);
         });

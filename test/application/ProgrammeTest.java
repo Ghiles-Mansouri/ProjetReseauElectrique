@@ -66,7 +66,7 @@ public class ProgrammeTest {
     public void testArgumentsFichier() {
         Programme p = new Programme();
         
-        // Fichier inexistant : doit afficher une erreur (IOException capturée) 
+        // Fichier inexistant : doit afficher une erreur (FileNotFoundException capturée) 
         // puis basculer en manuel. On simule "7" pour quitter le menu manuel.
         simulerSaisie("7");
         assertDoesNotThrow(() -> p.start(new String[]{"inexistant.txt", "10.0"}));

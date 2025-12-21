@@ -73,7 +73,7 @@ public class AlgoOptimisation {
                 } else {
                     cyclesSansAmelioration++;
                 }
-            } // Fin du Hill Climbing
+            }
             
             // 3. VÉRIFICATION DU MEILLEUR RÉSULTAT GLOBAL
             if (coutActuel < meilleurCoutGlobal) {

@@ -14,10 +14,10 @@ public enum TypeConsommation {
     private final int consommation;
 
     /**
-     * Constructeur interne de l'enum (private par defaut).
+     * Constructeur interne de l'enum.
      * @param consommation La valeur de consommation associée à ce type.
      */
-    TypeConsommation(int consommation) {
+    private TypeConsommation(int consommation) {
         this.consommation = consommation;
     }
 

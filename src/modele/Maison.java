@@ -8,10 +8,10 @@ import java.util.Objects;
 public class Maison {
 
     /** Nom de la maison. */
-    private String nom;//Nom de la maison
+    private String nom;
     
     /** Enum qui représente le niveau de consommation de la maison. */
-    private TypeConsommation consommation;//Enum qui represente la consommation de la maison
+    private TypeConsommation consommation;
 
     /**
      * Constructeur d'une maison.

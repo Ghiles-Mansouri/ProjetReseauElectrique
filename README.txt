@@ -16,8 +16,7 @@ Le code est orgnanisé en 5 packages distincts :
 2) io : Gère les entrées-sorties.
 3) algorithme : Algorithme implémenté pour trouver l'instance optimale du réseau
 4) application : Gère la logique et l'interface textuelle utilisateur
-5) exception : Création de 3 exceptions personnalisées pour plus de robustesse dans le projet
-
+5) exception : Implémentation de trois exceptions personnalisées (AlphanumeriqueException, CapaciteInvalideException, ConsommationInvalideException) afin de renforcer la robustesse du système
 
 -----------------------
 °Scénario d'execution :
@@ -58,10 +57,7 @@ java -cp bin application.Main instance.txt -> erreur
 java -cp bin application.Main 10.0 -> erreur
 
 
---------------------------------
-°Fonctionnalitées implémentées :
---------------------------------
-
+-----------------------------------------
 °Explication de l'algorithme implémenté :
 -----------------------------------------
 
@@ -86,6 +82,10 @@ Ces valeurs peuvent être ajustées dans le code pour des réseaux plus complexes :
 •	MAX_CYCLES_SANS_AMELIORATION = 100 : Garantit une convergence stable.
 •	NB_REDEMARRAGES = 10 : Équilibre entre qualité de la solution et temps d'exécution.
 
+
+--------------------------------
+°Fonctionnalitées implémentées :
+--------------------------------
 
 °Les entrées-sorties :
 ----------------------
@@ -120,8 +120,8 @@ On veille à ce qu'on utilise au maximum l'exception la plus adaptée pour le prob
 ------------------
 
 Le programme est entièrement couvert par les tests unitaires.
-   -Un source folder (test) au même niveau que le main contient les mêmes packages en cohérence avec le main.
-   -Chaque classe du main a sa classe vis-à-vis dans le dossier test nommée (NomDeLaClasseTest) qui teste toutes les fonctionnalités de la classe.
+   -Un dossier source (source folder) nommé test, situé au même niveau que le src, contient les mêmes packages, en cohérence avec le src.
+   -Chaque classe du main a sa classe correspondante dans le dossier test, nommée NomDeLaClasseTest, qui teste toutes les fonctionnalités de la classe.
     
     
 {Avec une petite nuance à clarifier concernant l'interface utilisateur (Scanner) : Il est possible que, lors de l'utilisation des menus, certains affichages de messages d'erreurs apparaissent de manière légèrement désordonnée.
@@ -136,4 +136,6 @@ On a estimé qu'un clic supplémentaire à chaque action serait plus gênant pour l'
 °Conclusion :
 -------------
 
-Toutes les fonctionnalités demandées dans le sujet ont été implémentées et sont fonctionnelles. Aucun bug majeur n'a été identifié lors des tests.
+Toutes les fonctionnalités demandées ont été implémentées et sont fonctionnelles.
+Aucun bug majeur n'a été identifié lors des tests.
+

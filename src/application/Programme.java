@@ -25,7 +25,6 @@ public class Programme {
 	* Gère l'initialisation et les arguments.
 	* Détermine si le mode Fichier (Menu 2) ou le mode Manuel (Menu 1) est utilisé.
 	* @param args Arguments de la ligne de commande (0 pour Manuel).
-
 	*/
 	public void start(String[] args) {
 

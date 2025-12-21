@@ -119,7 +119,7 @@ public class ParserTest {
     public void testConsommationInvalide() throws IOException {
         Path fichier = tempDir.resolve("conso_bad.txt");
         Files.write(fichier, List.of(
-            "generateur(G1, 100).", // OBLIGATOIRE : pour passer la phase générateur
+            "generateur(G1, 100).", //pour passer la phase générateur
             "maison(M1, SUPER_FORTE)."
         ));
 
@@ -127,7 +127,7 @@ public class ParserTest {
             Parser.chargerReseau(fichier.toString());
         });
 
-        // Vérification de la cause (ton exception personnalisée)
+        // Vérification de la cause
         assertTrue(ex.getCause() instanceof ConsommationInvalideException);
         assertTrue(ex.getMessage().contains("SUPER_FORTE"));
     }

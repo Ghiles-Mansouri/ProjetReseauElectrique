@@ -28,7 +28,7 @@ public class Parser {
      * Charge et valide un réseau à partir d'un fichier texte.
      * @param cheminFichier (chemin vers le fichier)
      * @return Reseau complet et valide
-     * @throws IOException si un problème de lecture survient (e.g., fichier non trouvé, problème d'accès)
+     * @throws FileNotFoundException et IOException si un problème de lecture survient (e.g., fichier non trouvé, problème d'accès)
      */ 
     public static Reseau chargerReseau(String cheminFichier) throws  FileNotFoundException ,  IOException{
     	//On distingue l'abscence de fichier(FileNoteFoudException) et une erreur de lecture (IOException), même si FNFE hérite de IOE
@@ -74,7 +74,7 @@ public class Parser {
                         traiterMaison(lignePropre, reseau); 
 
                     } else if (lignePropre.startsWith("connexion(")) {
-                        // Les connexions doivent être après les générateurs ET les maisons (phase 1 ou 2)
+                        // Les connexions doivent être après les générateurs et les maisons (phase 1 ou 2)
                         if (phaseLecture < PHASE_MAISON) {  
                                throw new IllegalArgumentException("Connexion avant la fin de la définition des Maisons. Ordre non respecté.");
                         }
@@ -163,7 +163,7 @@ public class Parser {
         	throw new AlphanumeriqueException("Nom invalide : " + nom);
         }
         
-     // On nettoie et convertit en majuscules pour correspondre à l'Enum
+        // On nettoie et convertit en majuscules pour correspondre à l'Enum
         String typeSaisie = nettoyer(t[1]).toUpperCase();
         
         TypeConsommation conso;

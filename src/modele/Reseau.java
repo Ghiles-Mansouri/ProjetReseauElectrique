@@ -76,8 +76,6 @@ import java.util.Map;
         return generateurs.get(nom.toLowerCase());
     }
 
-
-
     /**
      * Connecte une maison à un générateur. 
      * Si la maison était déjà connectée, la connexion est mise à jour.

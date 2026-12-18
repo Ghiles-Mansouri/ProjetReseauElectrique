@@ -1,0 +1,23 @@
+# Java : fichiers compilés
+bin/
+out/
+target/
+*.class
+*.jar
+
+# Autres éditeurs
+.idea/
+*.iml
+.vscode/
+.vs/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Journaux
+*.log
+hs_err_pid*
+
+# NE PAS ignorer : .classpath, .project et .settings/
+# Ils décrivent le projet Eclipse (JDK 17, JUnit 5, encodage Windows-1252).
